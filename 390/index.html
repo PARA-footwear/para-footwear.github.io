@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Чоловічі черевики з натуральної шкіри | PARA footwear</title>
     <meta name="description" content="Стильне та практичне взуття для зимових днів. Модель виконана з натуральних матеріалів (шкіри та нубука) та доповнена теплим хутром всередині. Спеціал">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PARA footwear">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="Чоловічі черевики з натуральної шкіри | PARA footwear">
+    <meta property="og:description" content="Стильне та практичне взуття для зимових днів. Модель виконана з натуральних матеріалів (шкіри та нубука) та доповнена теплим хутром всередині. Спеціал">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:url" content="https://para-footwear.github.io/390/">
+    <meta property="og:image" content="https://para-footwear.github.io/390/390%20(1).jpg">
+    <meta property="og:image:secure_url" content="https://para-footwear.github.io/390/390%20(1).jpg">
+    <meta property="og:image:alt" content="Чоловічі черевики з натуральної шкіри">
+    <meta name="twitter:image" content="https://para-footwear.github.io/390/390%20(1).jpg">
     
     <link rel="icon" href="https://para-footwear.github.io/favicon.png">
     <link rel="apple-touch-icon" href="https://para-footwear.github.io/favicon.png">
@@ -79,9 +90,7 @@
         .product-info { flex: 1 1 450px; padding: 50px; display: flex; flex-direction: column; justify-content: center; width: 100%; }
         h1 { font-size: 32px; margin-bottom: 10px; color: #111; line-height: 1.2; font-weight: 800; }
         
-        .rating { display: flex; align-items: center; gap: 8px; margin-bottom: 15px; font-size: 18px; color: #f1c40f; }
-        .rating .r-val { font-weight: 700; color: #111; font-size: 16px; margin-left: 2px; }
-        .rating .r-count { color: #777; font-size: 14px; font-weight: 500; }
+        
         
         .price-wrap { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
         .price-old { font-size: 18px; color: #999; text-decoration: line-through; font-weight: 500; }
@@ -246,7 +255,7 @@
         .catalog-btn:hover { background: #111; color: #fff; }
         @media (max-width: 768px) {
             .header-logo { font-size: 20px; }
-            .catalog-cta { padding-bottom: 110px; } /* щоб нижня панель «Купити» не закривала кнопку */
+            .catalog-cta { padding-bottom: 110px; }
         }
 
         /* ===== Новий дизайн (v14) ===== */
@@ -260,11 +269,10 @@
         .thumbnail { width: 64px; height: 88px; border-radius: 10px; opacity: 0.55; }
         .product-info { flex: 1 1 45%; padding: 8px 0; justify-content: flex-start; }
 
-        /* порядок блоків: ціна і вибір розміру — вище, опис — нижче */
         .product-info > h1 { order: 1; }
         .product-info > .rating { order: 2; }
         .product-info > .price-wrap { order: 3; }
-        .product-info > .desktop-only:not(.buy-btn) { order: 4; }
+        .product-info > .color-block { order: 4; }
         .product-info > #sizeSection { order: 5; }
         .product-info > .buy-btn { order: 6; }
         .product-info > .trust-row { order: 7; }
@@ -345,7 +353,7 @@
         .ig-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
         @media (max-width: 768px) {
             .catalog-cta { padding-bottom: 50px; }
-            .site-footer { padding-bottom: 110px; } /* щоб нижня панель «Купити» не закривала футер */
+            .site-footer { padding-bottom: 110px; }
         }
 
         /* ===== Галерея на комп'ютері: велике фото і перегляд на весь екран ===== */
@@ -360,18 +368,17 @@
             .container { max-width: 1480px; }
             .product-gallery { flex: 1 1 64%; padding: 28px; }
             .product-info { flex: 1 1 36%; max-width: 520px; }
-            .gallery-layout { position: relative; display: block; padding: 0 60px; } /* поля під стрілки, щоб вони не заходили на фото */
+            .gallery-layout { position: relative; display: block; padding: 0 60px; }
             .main-image-container { max-width: none; width: 100%; aspect-ratio: auto; height: min(80vh, 820px); min-height: 480px; border-radius: 18px; }
             .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; }
             .nav-arrow:hover { transform: translateY(-50%); }
             .gallery-layout > .nav-arrow:first-child { left: 0; }
             .gallery-layout > .nav-arrow:last-child { right: 0; }
-            .image-pagination { display: none; } /* крапки на ПК не потрібні, внизу є мініатюри */
             #mainImage { transition: none; }
             .zoom-hint { display: block; position: absolute; right: 14px; bottom: 14px; background: rgba(17,17,17,0.72); color: #fff; font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity 0.2s; z-index: 6; }
             .main-image-container:hover .zoom-hint { opacity: 1; }
             .lightbox-img-wrap { overflow: hidden; }
-            #lightboxImage { max-width: calc(100vw - 230px); max-height: 94vh; } /* поля під стрілки */
+            #lightboxImage { max-width: calc(100vw - 230px); max-height: 94vh; }
             .lb-arrow { display: flex; }
         }
 
@@ -393,16 +400,23 @@
         .measure-cta { display: block; width: 100%; margin-top: 14px; padding: 15px; border: none; border-radius: 12px; background: #111; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s; }
         .measure-cta:hover { background: #b17b44; }
 
-        /* ===== Вибір кольору фото-плитками з підписом ===== */
-        .color-options { gap: 12px; }
-        .color-circle { width: 92px; height: auto; border: none; border-radius: 0; box-shadow: none; background: none !important; display: flex; flex-direction: column; gap: 6px; text-align: left; transform: none; }
+        /* ===== Вибір кольору: квадратики з фото (як у Adidas), назва над ними ===== */
+        .color-title { display: block; margin-bottom: 10px; line-height: 1.4; }
+        .color-title .colorNameDisplay { font-weight: 800; }
+        .color-options { gap: 10px; margin-bottom: 18px; }
+        .color-circle { position: relative; width: 72px; height: auto; border: none; border-radius: 0; box-shadow: none; background: none !important; transform: none; cursor: pointer; padding: 0; }
         .color-circle.active { border: none; box-shadow: none; transform: none; }
-        .swatch-img { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; background-color: var(--swatch, #eee); background-image: var(--photo, none); background-size: cover; background-position: center; background-repeat: no-repeat; box-shadow: 0 0 0 1px #d8d8d8; transition: 0.2s; }
+        .swatch-img { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 8px; background-color: var(--swatch, #eee); background-image: var(--photo, none); background-size: cover; background-position: center; background-repeat: no-repeat; box-shadow: 0 0 0 1px #d8d8d8; transition: 0.2s; }
         .color-circle:hover .swatch-img { box-shadow: 0 0 0 2px #b17b44; }
         .color-circle.active .swatch-img { box-shadow: 0 0 0 2px #111; }
-        .swatch-name { font-size: 12px; line-height: 1.3; font-weight: 600; color: #666; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-        .color-circle.active .swatch-name { color: #111; }
-        @media (max-width: 768px) { .color-circle { width: 78px; } }
+        .color-circle.active::after { content: "✓"; position: absolute; top: -7px; right: -7px; width: 20px; height: 20px; border-radius: 50%; background: #111; color: #fff; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center; }
+        @media (min-width: 769px) { .color-circle { width: 80px; } }
+        .image-pagination { display: none; }
+        .thumbnails-container { display: flex !important; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 0 12px; width: 100%; }
+        .thumbnail { flex: 0 0 auto; width: 32px; height: 38px; object-fit: cover; background: #fff; border-radius: 6px; border: 1.5px solid #ddd; opacity: 0.65; cursor: pointer; transition: 0.2s; }
+        .thumbnail:hover { opacity: 0.95; border-color: #b17b44; }
+        .thumbnail.active { opacity: 1; border-color: #111; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        @media (min-width: 769px) { .thumbnail { width: 36px; height: 44px; } }
     </style>
 
 
@@ -434,32 +448,17 @@
                 <button class="nav-arrow desktop-only" onclick="scrollGallery(1)">❯</button>
             </div>
             
+            <div class="thumbnails-container" id="thumbnails"></div>
+
             <div style="text-align: center; margin-top: 8px; font-size: 12px; color: #999;" class="mobile-only">
                 👆 Свайпайте вліво/вправо. Натисніть для збільшення.
             </div>
-
-            <div class="mobile-only" style="width: 100%; margin-top: 25px; text-align: center;">
-                <span class="selector-title">Оберіть колір: <br><span class="colorNameDisplay" style="color:#b17b44">Чорна гладка шкіра 390</span></span>
-                <div class="color-options" style="justify-content: center; margin-top: 10px;">
-                                        <div class="color-circle color-color_0 active" onclick="selectColor('Чорна гладка шкіра 390', 'color_0')" title="Чорна гладка шкіра 390" style="--photo:url('390 (1).jpg');--swatch:#262626;"><span class="swatch-img"></span><span class="swatch-name">Чорна гладка шкіра 390</span></div>
-                    <div class="color-circle color-color_1" onclick="selectColor('Чорна шкіра 390f', 'color_1')" title="Чорна шкіра 390f" style="--photo:url('390f (1).jpg');--swatch:#080808;"><span class="swatch-img"></span><span class="swatch-name">Чорна шкіра 390f</span></div>
-                    <div class="color-circle color-color_2" onclick="selectColor('Жовтий нубук Аляска 3901AL', 'color_2')" title="Жовтий нубук Аляска 3901AL" style="--photo:url('390AL (1).jpg');--swatch:#e4bc76;"><span class="swatch-img"></span><span class="swatch-name">Жовтий нубук Аляска 3901AL</span></div>
-                    <div class="color-circle color-color_3" onclick="selectColor('Коричнева матова шкіра 3901br', 'color_3')" title="Коричнева матова шкіра 3901br" style="--photo:url('390br (1).jpg');--swatch:#635650;"><span class="swatch-img"></span><span class="swatch-name">Коричнева матова шкіра 3901br</span></div>
-                    <div class="color-circle color-color_4" onclick="selectColor('Нубук Лате 3901L', 'color_4')" title="Нубук Лате 3901L" style="--photo:url('3901L (1).jpg');--swatch:#7e6546;"><span class="swatch-img"></span><span class="swatch-name">Нубук Лате 3901L</span></div>
-                    <div class="color-circle color-color_5" onclick="selectColor('Чорна матова шкіра 3901mb', 'color_5')" title="Чорна матова шкіра 3901mb" style="--photo:url('3901mb (1).jpg');--swatch:#454545;"><span class="swatch-img"></span><span class="swatch-name">Чорна матова шкіра 3901mb</span></div>
-
-                </div>
-            </div>
-
-            <div class="thumbnails-container" id="thumbnails"></div>
         </div>
 
         <div class="product-info">
             <h1>Чоловічі черевики з натуральної шкіри</h1>
             
-            <div class="rating">
-                ★ ★ ★ ★ ★ <span class="r-val">4,9</span> <span class="r-count">(114 відгуків)</span>
-            </div>
+            
 
             <div class="price-wrap">
                 <div style="display: flex; flex-direction: column;">
@@ -471,15 +470,15 @@
             
             <p class="description">Стильне та практичне взуття для зимових днів. Модель виконана з натуральних матеріалів (шкіри та нубука) та доповнена теплим хутром всередині. Спеціальна підошва з термогуми забезпечує стійкість і безпечне пересування по ожеледиці. Сучасний дизайн легко поєднується з повсякденним гардеробом, додаючи впевненості та мужності вашому образу.</p>
 
-            <div class="desktop-only">
-                <span class="selector-title">Оберіть колір: <span class="colorNameDisplay" style="color:#b17b44">Чорна гладка шкіра 390</span></span>
+            <div class="color-block">
+                <div class="selector-title color-title">Колір: <span class="colorNameDisplay" style="color:#b17b44">Чорна гладка шкіра 390</span></div>
                 <div class="color-options">
-                                        <div class="color-circle color-color_0 active" onclick="selectColor('Чорна гладка шкіра 390', 'color_0')" title="Чорна гладка шкіра 390" style="--photo:url('390 (1).jpg');--swatch:#262626;"><span class="swatch-img"></span><span class="swatch-name">Чорна гладка шкіра 390</span></div>
-                    <div class="color-circle color-color_1" onclick="selectColor('Чорна шкіра 390f', 'color_1')" title="Чорна шкіра 390f" style="--photo:url('390f (1).jpg');--swatch:#080808;"><span class="swatch-img"></span><span class="swatch-name">Чорна шкіра 390f</span></div>
-                    <div class="color-circle color-color_2" onclick="selectColor('Жовтий нубук Аляска 3901AL', 'color_2')" title="Жовтий нубук Аляска 3901AL" style="--photo:url('390AL (1).jpg');--swatch:#e4bc76;"><span class="swatch-img"></span><span class="swatch-name">Жовтий нубук Аляска 3901AL</span></div>
-                    <div class="color-circle color-color_3" onclick="selectColor('Коричнева матова шкіра 3901br', 'color_3')" title="Коричнева матова шкіра 3901br" style="--photo:url('390br (1).jpg');--swatch:#635650;"><span class="swatch-img"></span><span class="swatch-name">Коричнева матова шкіра 3901br</span></div>
-                    <div class="color-circle color-color_4" onclick="selectColor('Нубук Лате 3901L', 'color_4')" title="Нубук Лате 3901L" style="--photo:url('3901L (1).jpg');--swatch:#7e6546;"><span class="swatch-img"></span><span class="swatch-name">Нубук Лате 3901L</span></div>
-                    <div class="color-circle color-color_5" onclick="selectColor('Чорна матова шкіра 3901mb', 'color_5')" title="Чорна матова шкіра 3901mb" style="--photo:url('3901mb (1).jpg');--swatch:#454545;"><span class="swatch-img"></span><span class="swatch-name">Чорна матова шкіра 3901mb</span></div>
+                                        <div class="color-circle color-color_0 active" onclick="selectColor('Чорна гладка шкіра 390', 'color_0')" title="Чорна гладка шкіра 390" aria-label="Чорна гладка шкіра 390" style="--photo:url('390 (1).jpg');--swatch:#262626;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_1" onclick="selectColor('Чорна шкіра 390f', 'color_1')" title="Чорна шкіра 390f" aria-label="Чорна шкіра 390f" style="--photo:url('390f (1).jpg');--swatch:#080808;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_2" onclick="selectColor('Жовтий нубук Аляска 3901AL', 'color_2')" title="Жовтий нубук Аляска 3901AL" aria-label="Жовтий нубук Аляска 3901AL" style="--photo:url('390AL (1).jpg');--swatch:#e4bc76;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_3" onclick="selectColor('Коричнева матова шкіра 3901br', 'color_3')" title="Коричнева матова шкіра 3901br" aria-label="Коричнева матова шкіра 3901br" style="--photo:url('390br (1).jpg');--swatch:#635650;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_4" onclick="selectColor('Нубук Лате 3901L', 'color_4')" title="Нубук Лате 3901L" aria-label="Нубук Лате 3901L" style="--photo:url('3901L (1).jpg');--swatch:#7e6546;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_5" onclick="selectColor('Чорна матова шкіра 3901mb', 'color_5')" title="Чорна матова шкіра 3901mb" aria-label="Чорна матова шкіра 3901mb" style="--photo:url('3901mb (1).jpg');--swatch:#454545;"><span class="swatch-img"></span></div>
 
                 </div>
             </div>
@@ -546,7 +545,7 @@
         <div class="about-content">
             <h2>ПРО КОМПАНІЮ</h2>
             <p style="font-size: 18px; font-weight: bold; color: #fff; margin-bottom: 25px;">PARA — взуття, розраховане на роки.</p>
-            <p>Ми не просто продаємо взуття — ми особисто відбираємо найкращі модели від українських виробників, які проходять нашу жорстку перевірку на якість та міцність.</p>
+            <p>Ми не просто продаємо взуття — ми особисто відбираємо найкращі моделі від українських виробників, які проходять нашу жорстку перевірку на якість та міцність.</p>
             
             <div style="text-align: left; margin: 30px auto; max-width: 750px; padding: 0 20px;">
                 <p style="margin-bottom: 15px; color: #ccc;"><strong>100% Натуральність.</strong> Тільки шкіра, нубук та замша. Жодного пластику чи замінників — вони просто не витримують реальних навантажень так, як натуральний матеріал.</p>
@@ -705,6 +704,13 @@
                 <p style="color: #555; font-size: 16px;">Ваше замовлення успішно прийнято.<br>Ми зв'яжемося з вами найближчим часом.</p>
                 <a class="catalog-btn" href="https://para-footwear.github.io/" style="margin-top: 18px; padding: 12px 22px; font-size: 14px;">Переглянути інші моделі</a>
             </div>
+            <div id="blockedMsg" style="display:none; padding: 14px 0 6px; text-align: center;">
+                <div style="font-size: 46px; margin-bottom: 6px;">⛔</div>
+                <h3 style="font-size: 20px; font-weight: 800; color: #111; line-height: 1.3;">Заявку призупинено системою безпеки</h3>
+                <p style="color: #555; font-size: 14.5px; line-height: 1.6; margin: 12px 0 14px;">Вашу IP-адресу (<b id="blockedIp"></b>) запідозрено в надсиланні спаму або фейкових замовлень. Автоматичне оформлення на сайті тимчасово обмежено.</p>
+                <div class="notice" style="margin: 0 0 14px;">Для ручного підтвердження замовлення зверніться до нашої служби підтримки в Instagram Direct.</div>
+                <a class="measure-cta" id="blockedBtn" href="https://ig.me/m/para.footwear" target="_blank" rel="noopener" style="text-decoration: none; text-align: center;">Звернутися в підтримку Instagram</a>
+            </div>
         </div>
     </div>
 
@@ -774,7 +780,7 @@
 
     let npSelectedCityRef = '';
     let npWarehouseFromList = false;
-    let pageReady = false; // щоб початковий вибір кольору не прокручував сторінку повз шапку
+    let pageReady = false;
 
     function toggleDelivery() {
         const isNP = document.querySelector('input[name="deliveryType"]:checked').value === 'np';
@@ -795,9 +801,10 @@
         f.reset();
         npSelectedCityRef = '';
         npWarehouseFromList = false;
+        npWhLoadingKey = '';
         document.getElementById('npCityList').style.display = 'none';
         document.getElementById('npWarehouseList').style.display = 'none';
-        document.getElementById('npHint').style.display = 'none';
+        npShowHint('');
         document.getElementById('commentWrap').style.display = 'none';
         document.getElementById('commentToggle').style.display = '';
         toggleDelivery();
@@ -820,10 +827,24 @@
         renderGallery();
         if (pageReady) document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-        if (history.replaceState) {
-            const variantNum = parseInt(key.split('_')[1]) + 1;
+        const imgs = productImages[key];
+        if (imgs && imgs[0] && location.protocol !== 'file:') {
+            try {
+                const absImg = new URL(imgs[0], window.location.href).href;
+                const ogImg = document.querySelector('meta[property="og:image"]');
+                const ogSec = document.querySelector('meta[property="og:image:secure_url"]');
+                const twImg = document.querySelector('meta[name="twitter:image"]');
+                if (ogImg) ogImg.setAttribute('content', absImg);
+                if (ogSec && /^https:\/\//i.test(absImg)) ogSec.setAttribute('content', absImg);
+                if (twImg) twImg.setAttribute('content', absImg);
+            } catch (e) {}
+        }
+
+        if (history.replaceState && location.protocol !== 'file:') {
+            const variantNum = parseInt(key.split('_')[1], 10) + 1;
             const url = new URL(window.location);
-            url.searchParams.set('v', variantNum);
+            if (variantNum > 1) url.searchParams.set('v', variantNum);
+            else url.searchParams.delete('v');
             window.history.replaceState({}, '', url);
         }
     }
@@ -838,6 +859,7 @@
         const thumbsContainer = document.getElementById('thumbnails');
         dotsContainer.innerHTML = '';
         thumbsContainer.innerHTML = '';
+        thumbsContainer.style.setProperty('display', imgs.length > 1 ? 'flex' : 'none', 'important');
         
         imgs.forEach((imgSrc, i) => {
             const dot = document.createElement('div');
@@ -847,6 +869,7 @@
 
             const thumb = document.createElement('img');
             thumb.src = imgSrc;
+            thumb.alt = activeColorName + ' — фото ' + (i + 1);
             thumb.className = 'thumbnail' + (i === 0 ? ' active' : '');
             thumb.onclick = () => { currentSlideIndex = i; updateGalleryImage(); };
             thumbsContainer.appendChild(thumb);
@@ -940,7 +963,6 @@
         im.style.transformOrigin = '50% 50%';
     }
     function lbSetOrigin(e) {
-        // точка наближення = положення курсора на фото (фото стоїть по центру вікна)
         const im = document.getElementById('lightboxImage');
         const w = document.getElementById('lbImgWrap').getBoundingClientRect();
         const iw = im.offsetWidth, ih = im.offsetHeight;
@@ -953,7 +975,7 @@
         const im = document.getElementById('lightboxImage');
         im.addEventListener('click', function(e) {
             e.stopPropagation();
-            if (window.innerWidth <= 768) return;     // на телефоні лишається звичайний зум пальцями
+            if (window.innerWidth <= 768) return;
             if (im.classList.contains('zoomed')) { resetLbZoom(); return; }
             lbSetOrigin(e);
             im.classList.add('zoomed');
@@ -1064,6 +1086,7 @@
 
         document.getElementById('mainForm').style.display = '';
         document.getElementById('successMsg').style.display = 'none';
+        document.getElementById('blockedMsg').style.display = 'none';
         resetOrderForm();
         buildOrderSizeSelect();
         document.getElementById('subBtn').disabled = false;
@@ -1114,16 +1137,14 @@
         const isDelete = !!(e.inputType && e.inputType.indexOf('delete') === 0);
         const d = el.value.replace(/\D/g, '');
 
-        // національна частина номера (без +38)
         let n = d.indexOf('38') === 0 ? d.slice(2) : d;
-        if (n.indexOf('38') === 0) n = n.slice(2);   // людина сама набирає код країни: 380...
-        if (n.charAt(0) === '8') n = n.slice(1);      // «8 067...»
-        if (n && n.charAt(0) !== '0' && n.charAt(0) !== '3') n = '0' + n;   // 67... -> 067...
-        else if (n.length >= 2 && n.charAt(0) === '3') n = '0' + n;         // 39... -> 039...
+        if (n.indexOf('38') === 0) n = n.slice(2);
+        if (n.charAt(0) === '8') n = n.slice(1);
+        if (n && n.charAt(0) !== '0' && n.charAt(0) !== '3') n = '0' + n;
+        else if (n.length >= 2 && n.charAt(0) === '3') n = '0' + n;
         n = n.slice(0, 10);
 
         if (!n) {
-            // дозволяємо стерти все, включно з префіксом +38
             el.value = (isDelete || !d) ? '' : '+38 (';
             return;
         }
@@ -1135,7 +1156,6 @@
         el.value = res;
     }
 
-    // ---------- помилки прямо біля полів (без alert) ----------
     function setFieldError(groupId, msg) {
         const g = document.getElementById(groupId);
         if (!g) return;
@@ -1156,7 +1176,6 @@
         e.style.display = msg ? 'block' : 'none';
     }
 
-    // Відправка замовлення на захищений Cloudflare Worker
     function sendFinalOrder(e) {
         e.preventDefault();
         const btn = document.getElementById('subBtn');
@@ -1168,7 +1187,7 @@
         const comment = document.getElementById('custComment').value.trim();
         const isNP = document.querySelector('input[name="deliveryType"]:checked').value === 'np';
 
-        const errors = []; // [id групи, id поля, текст]
+        const errors = [];
 
         if (!firstName) errors.push(['g_first', 'custFirstName', "Вкажіть ім'я"]);
         else if (/\d/.test(firstName)) errors.push(['g_first', 'custFirstName', "Ім'я не повинно містити цифри"]);
@@ -1212,7 +1231,6 @@
         btn.innerText = 'Відправка...';
 
         if (isNP) {
-            // якщо адресу ввели руками, а не вибрали зі списку — позначаємо для менеджера
             if (!npSelectedCityRef || !npWarehouseFromList) finalPost += ' (введено вручну)';
             finalCity = '🔴 НОВА ПОШТА | ' + finalCity;
         } else {
@@ -1236,7 +1254,8 @@
             linkPhone: linkPhone,
             city: finalCity,
             post: finalPost,
-            comment: comment
+            comment: comment,
+            page: location.pathname + location.search
         };
 
         fetch('https://para-proxy.thecupoftea1000.workers.dev', {
@@ -1246,6 +1265,14 @@
         })
         .then(res => res.json())
         .then(data => {
+            if (data && data.blocked) {
+                document.getElementById('blockedIp').textContent = data.ip || 'невідомо';
+                document.getElementById('mainForm').style.display = 'none';
+                document.getElementById('orderSummary').style.display = 'none';
+                document.getElementById('blockedMsg').style.display = 'block';
+                document.getElementById('orderModal').scrollTop = 0;
+                return;
+            }
             if (data.success) {
                 if (!data.isSpam) {
                     if(typeof fbq === 'function') fbq('track', 'Purchase', {
@@ -1287,26 +1314,20 @@
         });
     }
 
-    // ---------- Нова Пошта: підказки (не обов'язкові — можна вводити вручну) ----------
     const NP_PROXY = 'https://para-proxy.thecupoftea1000.workers.dev/np';
     const NP_FAIL_HINT = 'Підказки тимчасово недоступні — введіть місто та номер відділення вручну.';
     let npCityReq = 0;
     let npWhReq = 0;
+    let npWhLoadingKey = '';
+    const npWhCache = {};
 
     async function npFetch(calledMethod, methodProperties) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 7000);
-        try {
-            const res = await fetch(NP_PROXY, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ calledMethod: calledMethod, methodProperties: methodProperties }),
-                signal: ctrl.signal
-            });
-            return await res.json();
-        } finally {
-            clearTimeout(timer);
-        }
+        const res = await fetch(NP_PROXY, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ calledMethod: calledMethod, methodProperties: methodProperties })
+        });
+        return await res.json();
     }
 
     function npShowHint(text) {
@@ -1324,17 +1345,19 @@
             const data = await npFetch('searchSettlements', { CityName: val, Limit: '50' });
             if (id !== npCityReq) return;
             if (!data || !data.success) { cityList.style.display = 'none'; npShowHint(NP_FAIL_HINT); return; }
+            npShowHint('');
             const addrs = (data.data && data.data[0] && data.data[0].Addresses) || [];
             if (!addrs.length) { cityList.style.display = 'none'; return; }
-            npShowHint('');
             cityList.innerHTML = '';
             addrs.forEach(city => {
                 const div = document.createElement('div');
                 div.className = 'np-item';
                 div.textContent = city.Present;
-                div.onclick = () => {
+                div.onclick = (e) => {
+                    if (e && e.stopPropagation) e.stopPropagation();
                     cityInput.value = city.Present;
-                    npSelectedCityRef = city.DeliveryCity;
+                    npSelectedCityRef = city.DeliveryCity || '';
+                    npWhLoadingKey = '';
                     cityList.style.display = 'none';
                     const g = document.getElementById('g_npCity');
                     if (g) { g.classList.remove('has-error'); const er = g.querySelector('.field-error'); if (er) er.style.display = 'none'; }
@@ -1354,34 +1377,91 @@
         }
     }
 
-    async function npLoadWarehouses(query) {
-        if (!npSelectedCityRef) return;
+    function npRenderWarehouses(items) {
         const whInput = document.getElementById('npWarehouse');
         const whList = document.getElementById('npWarehouseList');
-        const id = ++npWhReq;
+        if (!items.length) {
+            whList.style.display = 'none';
+            return;
+        }
+        whList.innerHTML = '';
+        items.forEach(wh => {
+            const div = document.createElement('div');
+            div.className = 'np-item';
+            div.textContent = wh.Description;
+            div.onclick = (e) => {
+                if (e && e.stopPropagation) e.stopPropagation();
+                whInput.value = wh.Description;
+                npWarehouseFromList = true;
+                whList.style.display = 'none';
+                const g = document.getElementById('g_npWh');
+                if (g) { g.classList.remove('has-error'); const er = g.querySelector('.field-error'); if (er) er.style.display = 'none'; }
+            };
+            whList.appendChild(div);
+        });
+        whList.style.display = 'block';
+    }
+
+    async function npEnsureCityRef() {
+        if (npSelectedCityRef) return npSelectedCityRef;
+        const cityInput = document.getElementById('npCity');
+        const val = cityInput ? cityInput.value.trim() : '';
+        if (val.length < 2) return '';
         try {
-            const data = await npFetch('getWarehouses', { CityRef: npSelectedCityRef, FindByString: query, Limit: '50' });
-            if (id !== npWhReq) return;
-            if (!data || !data.success) { whList.style.display = 'none'; npShowHint(NP_FAIL_HINT); return; }
-            const items = Array.isArray(data.data) ? data.data : [];
-            if (!items.length) { whList.style.display = 'none'; return; }
-            npShowHint('');
-            whList.innerHTML = '';
-            items.forEach(wh => {
-                const div = document.createElement('div');
-                div.className = 'np-item';
-                div.textContent = wh.Description;
-                div.onclick = () => {
-                    whInput.value = wh.Description;
-                    npWarehouseFromList = true;
-                    whList.style.display = 'none';
-                    const g = document.getElementById('g_npWh');
-                    if (g) { g.classList.remove('has-error'); const er = g.querySelector('.field-error'); if (er) er.style.display = 'none'; }
-                };
-                whList.appendChild(div);
-            });
+            const data = await npFetch('searchSettlements', { CityName: val, Limit: '10' });
+            if (!data || !data.success) return '';
+            const addrs = (data.data && data.data[0] && data.data[0].Addresses) || [];
+            const match = addrs.find(a => a && a.DeliveryCity);
+            if (match) {
+                npSelectedCityRef = match.DeliveryCity;
+                return npSelectedCityRef;
+            }
+        } catch (e) {}
+        return '';
+    }
+
+    async function npLoadWarehouses(query) {
+        const q = String(query || '').trim();
+        const whList = document.getElementById('npWarehouseList');
+        if (!npSelectedCityRef) {
+            const cityVal = (document.getElementById('npCity') && document.getElementById('npCity').value || '').trim();
+            if (cityVal.length < 2) { whList.style.display = 'none'; return; }
+            whList.innerHTML = '<div class="np-item" style="color:#888; cursor:default;">Завантаження відділень…</div>';
             whList.style.display = 'block';
+            await npEnsureCityRef();
+        }
+        if (!npSelectedCityRef) {
+            whList.style.display = 'none';
+            return;
+        }
+        const cityRef = npSelectedCityRef;
+        const cacheKey = cityRef + '|' + q;
+        if (npWhCache[cacheKey]) {
+            npShowHint('');
+            npRenderWarehouses(npWhCache[cacheKey]);
+            return;
+        }
+        if (npWhLoadingKey === cacheKey) {
+            whList.style.display = 'block';
+            return;
+        }
+        npWhLoadingKey = cacheKey;
+        const id = ++npWhReq;
+        whList.innerHTML = '<div class="np-item" style="color:#888; cursor:default;">Завантаження відділень…</div>';
+        whList.style.display = 'block';
+        try {
+            const props = { CityRef: cityRef, Limit: '50' };
+            if (q) props.FindByString = q;
+            const data = await npFetch('getWarehouses', props);
+            if (npWhLoadingKey === cacheKey) npWhLoadingKey = '';
+            if (id !== npWhReq || cityRef !== npSelectedCityRef) return;
+            if (!data || !data.success) { whList.style.display = 'none'; npShowHint(NP_FAIL_HINT); return; }
+            npShowHint('');
+            const items = Array.isArray(data.data) ? data.data : [];
+            npWhCache[cacheKey] = items;
+            npRenderWarehouses(items);
         } catch (err) {
+            if (npWhLoadingKey === cacheKey) npWhLoadingKey = '';
             if (id !== npWhReq) return;
             whList.style.display = 'none';
             npShowHint(NP_FAIL_HINT);
@@ -1395,7 +1475,6 @@
         const npWarehouseInput = document.getElementById('npWarehouse');
         const npWarehouseList = document.getElementById('npWarehouseList');
 
-        // прибираємо червону помилку, щойно людина почала виправляти поле
         form.addEventListener('input', (ev) => {
             const g = ev.target.closest('.form-group');
             if (g && g.classList.contains('has-error')) {
@@ -1406,7 +1485,6 @@
             showFormError('');
         });
 
-        // коли відкривається клавіатура — підсуваємо поле в центр екрана
         form.addEventListener('focusin', (ev) => {
             const el = ev.target;
             if (el && el.matches && el.matches('input[type="text"], input[type="tel"]')) {
@@ -1420,31 +1498,43 @@
                 clearTimeout(cityDebounce);
                 const val = this.value.trim();
                 npSelectedCityRef = '';
+                npWhLoadingKey = '';
+                if (npWarehouseList) npWarehouseList.style.display = 'none';
                 if (npWarehouseFromList) { npWarehouseInput.value = ''; npWarehouseFromList = false; }
 
                 if (val.length < 2) { npCityList.style.display = 'none'; return; }
                 cityDebounce = setTimeout(() => npSearchCities(val), 300);
             });
+            npCityInput.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (npCityList && npCityList.children.length > 0 && npCityInput.value.trim().length >= 2) {
+                    npCityList.style.display = 'block';
+                }
+            });
         }
 
         let whDebounce;
         if (npWarehouseInput) {
+            const openWarehouses = () => {
+                const val = npWarehouseFromList ? '' : npWarehouseInput.value.trim();
+                npLoadWarehouses(val);
+            };
             npWarehouseInput.addEventListener('input', function() {
                 clearTimeout(whDebounce);
                 npWarehouseFromList = false;
-                if (!npSelectedCityRef) return;
                 const val = this.value.trim();
-                whDebounce = setTimeout(() => npLoadWarehouses(val), 300);
+                whDebounce = setTimeout(() => npLoadWarehouses(val), 250);
             });
-            // список відділень з'являється одразу при дотику до поля
-            npWarehouseInput.addEventListener('focus', function() {
-                if (npSelectedCityRef && !npWarehouseFromList) npLoadWarehouses(this.value.trim());
+            npWarehouseInput.addEventListener('focus', openWarehouses);
+            npWarehouseInput.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openWarehouses();
             });
         }
 
         document.addEventListener('click', function(e) {
-            if (npCityList && e.target !== npCityInput) npCityList.style.display = 'none';
-            if (npWarehouseList && e.target !== npWarehouseInput) npWarehouseList.style.display = 'none';
+            if (npCityList && !npCityList.contains(e.target) && e.target !== npCityInput) npCityList.style.display = 'none';
+            if (npWarehouseList && !npWarehouseList.contains(e.target) && e.target !== npWarehouseInput) npWarehouseList.style.display = 'none';
         });
     });
 
@@ -1457,7 +1547,7 @@
     const variantIndex = urlParams.get('v');
     
     if (variantIndex !== null) {
-        const targetClass = '.color-color_' + (parseInt(variantIndex) - 1);
+        const targetClass = '.color-color_' + (parseInt(variantIndex, 10) - 1);
         const targetBtn = document.querySelector(targetClass);
         if (targetBtn) {
             targetBtn.click();
