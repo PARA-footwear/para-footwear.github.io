@@ -108,6 +108,11 @@
         .color-circle.active { border-color: #111; transform: scale(1.15); box-shadow: 0 0 10px rgba(0,0,0,0.15); border-width: 3px; }
         
                 .color-color_0 { background: #111111; }
+        .color-color_1 { background: #111111; }
+        .color-color_2 { background: #111111; }
+        .color-color_3 { background: #ffffff; }
+        .color-color_4 { background: #ffffff; }
+        .color-color_5 { background: #111111; }
 
 
         .size-options { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 35px; }
@@ -460,6 +465,11 @@
                 <div class="selector-title color-title">Колір: <span class="colorNameDisplay" style="color:#b17b44">Чорна шкіра флотар + замша 312fz</span></div>
                 <div class="color-options">
                                         <div class="color-circle color-color_0 active" onclick="selectColor('Чорна шкіра флотар + замша 312fz', 'color_0')" title="Чорна шкіра флотар + замша 312fz" aria-label="Чорна шкіра флотар + замша 312fz" style="--photo:url('20240129_165651.jpg');--swatch:#111111;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_1" onclick="selectColor('Чорна гладка шкіра + замша 312mbz', 'color_1')" title="Чорна гладка шкіра + замша 312mbz" aria-label="Чорна гладка шкіра + замша 312mbz" style="--photo:url('312mbz__1.jpg');--swatch:#111111;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_2" onclick="selectColor('Чорна гладка шкіра + замша + дихаюча сітка L312mbzt', 'color_2')" title="Чорна гладка шкіра + замша + дихаюча сітка L312mbzt" aria-label="Чорна гладка шкіра + замша + дихаюча сітка L312mbzt" style="--photo:url('L312mbzt__1.jpg');--swatch:#111111;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_3" onclick="selectColor('Біла шкіра + сіра замша + дихаюча сітка L312gwt', 'color_3')" title="Біла шкіра + сіра замша + дихаюча сітка L312gwt" aria-label="Біла шкіра + сіра замша + дихаюча сітка L312gwt" style="--photo:url('L312gwt__1.jpg');--swatch:#ffffff;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_4" onclick="selectColor('Біла шкіра + сіра замша L312gw', 'color_4')" title="Біла шкіра + сіра замша L312gw" aria-label="Біла шкіра + сіра замша L312gw" style="--photo:url('312gw__1.jpg');--swatch:#ffffff;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_5" onclick="selectColor('Біла шкіра + чорна замша + дихаюча сітка L312WK', 'color_5')" title="Біла шкіра + чорна замша + дихаюча сітка L312WK" aria-label="Біла шкіра + чорна замша + дихаюча сітка L312WK" style="--photo:url('L312WK__1.jpg');--swatch:#111111;"><span class="swatch-img"></span></div>
 
                 </div>
             </div>
@@ -551,6 +561,21 @@
         <div class="color-showcase-grid">
                         <div class="color-showcase-item showcase-color_0 active" onclick="selectColor('Чорна шкіра флотар + замша 312fz', 'color_0')">
                 <img src='20240129_165651.jpg' alt="Чорна шкіра флотар + замша" onerror="this.style.display='none'"><span>Чорна шкіра флотар + замша</span>
+            </div>
+            <div class="color-showcase-item showcase-color_1" onclick="selectColor('Чорна гладка шкіра + замша 312mbz', 'color_1')">
+                <img src='312mbz__1.jpg' alt="Чорна гладка шкіра + замша" onerror="this.style.display='none'"><span>Чорна гладка шкіра + замша</span>
+            </div>
+            <div class="color-showcase-item showcase-color_2" onclick="selectColor('Чорна гладка шкіра + замша + дихаюча сітка L312mbzt', 'color_2')">
+                <img src='L312mbzt__1.jpg' alt="Чорна гладка шкіра + замша + дихаюча сітка" onerror="this.style.display='none'"><span>Чорна гладка шкіра + замша + дихаюча сітка</span>
+            </div>
+            <div class="color-showcase-item showcase-color_3" onclick="selectColor('Біла шкіра + сіра замша + дихаюча сітка L312gwt', 'color_3')">
+                <img src='L312gwt__1.jpg' alt="Біла шкіра + сіра замша + дихаюча сітка" onerror="this.style.display='none'"><span>Біла шкіра + сіра замша + дихаюча сітка</span>
+            </div>
+            <div class="color-showcase-item showcase-color_4" onclick="selectColor('Біла шкіра + сіра замша L312gw', 'color_4')">
+                <img src='312gw__1.jpg' alt="Біла шкіра + сіра замша" onerror="this.style.display='none'"><span>Біла шкіра + сіра замша</span>
+            </div>
+            <div class="color-showcase-item showcase-color_5" onclick="selectColor('Біла шкіра + чорна замша + дихаюча сітка L312WK', 'color_5')">
+                <img src='L312WK__1.jpg' alt="Біла шкіра + чорна замша + дихаюча сітка" onerror="this.style.display='none'"><span>Біла шкіра + чорна замша + дихаюча сітка</span>
             </div>
 
         </div>
@@ -738,6 +763,11 @@
 <script>
     const productImages = {
                 'color_0': ['20240129_165651.jpg', '20240129_165651_1.jpg', '20240129_170227.jpg'],
+        'color_1': ['312mbz__1.jpg', '312mbz__2.jpg', '312mbz__3.jpg', '312mbz__4.jpg', '312mbz__5.jpg'],
+        'color_2': ['L312mbzt__1.jpg', 'L312mbzt__2.jpg', 'L312mbzt__3.jpg', 'L312mbzt__4.jpg'],
+        'color_3': ['L312gwt__1.jpg', 'L312gwt__2.jpg', 'L312gwt__3.jpg'],
+        'color_4': ['312gw__1.jpg', '312gw__2.jpg', '312gw__3.jpg', '312gw__4.jpg'],
+        'color_5': ['L312WK__1.jpg', 'L312WK__2.jpg', 'L312WK__3.jpg', 'L312WK__4.jpg', 'L312WK__5.jpg', 'L312WK__6.jpg'],
 
     };
 
