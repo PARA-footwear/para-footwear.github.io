@@ -13,10 +13,10 @@
     <meta property="og:description" content="Легкі та дихаючі кеди для справжнього комфорту восени та влітку. Виконані повністю з натуральних матеріалів. Гарантують зручність при щоденному носінн">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://para-footwear.github.io/319/">
-    <meta property="og:image" content="https://para-footwear.github.io/319/319l%20(4).jpg">
-    <meta property="og:image:secure_url" content="https://para-footwear.github.io/319/319l%20(4).jpg">
+    <meta property="og:image" content="https://para-footwear.github.io/319/319l%20(2).jpg">
+    <meta property="og:image:secure_url" content="https://para-footwear.github.io/319/319l%20(2).jpg">
     <meta property="og:image:alt" content="Чоловічі кеди з натуральної шкіри">
-    <meta name="twitter:image" content="https://para-footwear.github.io/319/319l%20(4).jpg">
+    <meta name="twitter:image" content="https://para-footwear.github.io/319/319l%20(2).jpg">
     
     <link rel="icon" href="https://para-footwear.github.io/favicon.png">
     <link rel="apple-touch-icon" href="https://para-footwear.github.io/favicon.png">
@@ -184,7 +184,6 @@
         .np-item { padding: 12px 14px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 14px; transition: 0.2s; line-height: 1.3; }
         .np-item:hover { background: #f8f8f8; color: #b17b44; }
 
-        /* ===== Форма замовлення: влазить у екран телефона і гортається ===== */
         #orderModal, #sizeGuideModal { align-items: flex-start; height: 100vh; height: 100dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
         #orderModal .modal-content, #sizeGuideModal .modal-content { margin: auto; }
         body:has(#orderModal[style*="flex"]), body:has(#sizeGuideModal[style*="flex"]) { overflow: hidden; }
@@ -242,7 +241,6 @@
             .mobile-sticky-buy .buy-btn { padding: 14px; margin: 0; width: auto; flex-grow: 1; font-size: 16px; animation: none; box-shadow: none;}
         }
 
-        /* ===== Перехід у каталог ===== */
         .header-right { display: flex; align-items: center; gap: 18px; }
         .header-catalog { display: inline-flex; align-items: center; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 14px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; white-space: nowrap; transition: 0.2s; }
         .header-catalog:hover { background: #b17b44; border-color: #b17b44; }
@@ -257,7 +255,6 @@
             .catalog-cta { padding-bottom: 110px; }
         }
 
-        /* ===== Новий дизайн (v14) ===== */
         html, body { background: #fff; color: #2b2b2b; }
         header { box-shadow: none; padding: 16px 0; }
         .container { margin: 28px auto; box-shadow: none; border-radius: 0; background: transparent; overflow: visible; gap: 40px; padding: 0 20px; flex-wrap: nowrap; }
@@ -334,7 +331,6 @@
             .mobile-sticky-buy .buy-btn { border-radius: 12px; font-size: 16px; padding: 15px; box-shadow: none; }
         }
 
-        /* ===== Логотип у шапці ===== */
         .header-logo-link { display: block; }
         .header-logo-img { display: none; }
         .header-logo-link.has-logo .header-logo-img { display: block; height: 36px; width: auto; max-width: 58vw; object-fit: contain; }
@@ -345,7 +341,6 @@
         header.header-light .header-catalog:hover { color: #fff; }
         @media (max-width: 768px) { .header-logo-link.has-logo .header-logo-img { height: 30px; } }
 
-        /* ===== Футер ===== */
         .site-footer { text-align: center; padding: 28px 20px 40px; border-top: 1px solid #eceae6; color: #8a8a8a; font-size: 13px; }
         .ig-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; margin-bottom: 12px; border: 1px solid #e2e0dc; border-radius: 999px; color: #111; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
         .ig-link:hover { border-color: #b17b44; color: #b17b44; }
@@ -355,7 +350,6 @@
             .site-footer { padding-bottom: 110px; }
         }
 
-        /* ===== Галерея на комп'ютері: велике фото і перегляд на весь екран ===== */
         #lightboxImage { cursor: zoom-in; transition: transform 0.15s ease-out; }
         #lightboxImage.zoomed { cursor: zoom-out; transform: scale(2.2); }
         .lb-arrow { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: none; background: rgba(255,255,255,0.16); color: #fff; font-size: 24px; cursor: pointer; z-index: 2100; transition: 0.2s; align-items: center; justify-content: center; }
@@ -381,14 +375,12 @@
             .lb-arrow { display: flex; }
         }
 
-        /* ===== Розмір не обов'язковий ===== */
         .size-unsure-btn { grid-column: 1 / -1; flex: 1 0 100%; padding: 12px; border: 1px dashed #c9b79f; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: #8a6a43; cursor: pointer; font-family: inherit; transition: 0.2s; }
         .size-unsure-btn:hover { border-color: #b17b44; color: #b17b44; }
         .size-unsure-btn.active { background: #111; border: 1px solid #111; color: #fff; }
         #orderModal .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; background: #fff; font-family: inherit; outline: none; transition: 0.2s; }
         #orderModal .form-group select:focus { border-color: #b17b44; box-shadow: 0 0 0 3px rgba(177,123,68,0.12); }
 
-        /* ===== Інструкція «Як виміряти ногу» ===== */
         #sizeGuideModal .measure-modal { max-width: 600px; text-align: left; }
         .measure-wrap { display: flex; gap: 22px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
         .measure-wrap svg { width: 220px; max-width: 100%; height: auto; flex: 0 0 auto; background: #f5f3f0; border-radius: 16px; padding: 8px; }
@@ -399,7 +391,6 @@
         .measure-cta { display: block; width: 100%; margin-top: 14px; padding: 15px; border: none; border-radius: 12px; background: #111; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s; }
         .measure-cta:hover { background: #b17b44; }
 
-        /* ===== Вибір кольору: квадратики з фото (як у Adidas), назва над ними ===== */
         .color-title { display: block; margin-bottom: 10px; line-height: 1.4; }
         .color-title .colorNameDisplay { font-weight: 800; }
         .color-options { gap: 10px; margin-bottom: 18px; }
@@ -472,9 +463,9 @@
             <div class="color-block">
                 <div class="selector-title color-title">Колір: <span class="colorNameDisplay" style="color:#b17b44">Нубук (лате) 319L</span></div>
                 <div class="color-options">
-                                        <div class="color-circle color-color_0 active" onclick="selectColor('Нубук (лате) 319L', 'color_0')" title="Нубук (лате) 319L" aria-label="Нубук (лате) 319L" style="--photo:url('319l (4).jpg');--swatch:#c9b383;"><span class="swatch-img"></span></div>
-                    <div class="color-circle color-color_1" onclick="selectColor('Чорна матова шкіра 319sh', 'color_1')" title="Чорна матова шкіра 319sh" aria-label="Чорна матова шкіра 319sh" style="--photo:url('319sh (1).jpg');--swatch:#333333;"><span class="swatch-img"></span></div>
-                    <div class="color-circle color-color_2" onclick="selectColor('Сіра замша с чорною підошвою 319gzb', 'color_2')" title="Сіра замша с чорною підошвою 319gzb" aria-label="Сіра замша с чорною підошвою 319gzb" style="--photo:url('319gz (3).jpg');--swatch:linear-gradient(to bottom, #808080 50%, #000000 50%);"><span class="swatch-img"></span></div>
+                                        <div class="color-circle color-color_0 active" onclick="selectColor('Нубук (лате) 319L', 'color_0')" title="Нубук (лате) 319L" aria-label="Нубук (лате) 319L" style="--photo:url('319l (2).jpg');--swatch:#c9b383;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_1" onclick="selectColor('Чорна матова шкіра 319sh', 'color_1')" title="Чорна матова шкіра 319sh" aria-label="Чорна матова шкіра 319sh" style="--photo:url('319sh (3).jpg');--swatch:#333333;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_2" onclick="selectColor('Сіра замша с чорною підошвою 319gzb', 'color_2')" title="Сіра замша с чорною підошвою 319gzb" aria-label="Сіра замша с чорною підошвою 319gzb" style="--photo:url('319gz (1).jpg');--swatch:linear-gradient(to bottom, #808080 50%, #000000 50%);"><span class="swatch-img"></span></div>
                     <div class="color-circle color-color_3" onclick="selectColor('Чорна шкіра 319f', 'color_3')" title="Чорна шкіра 319f" aria-label="Чорна шкіра 319f" style="--photo:url('319f (1).jpg');--swatch:#000000;"><span class="swatch-img"></span></div>
                     <div class="color-circle color-color_4" onclick="selectColor('Замша Pine Green 319zpg', 'color_4')" title="Замша Pine Green 319zpg" aria-label="Замша Pine Green 319zpg" style="--photo:url('319zpgex (2).jpg');--swatch:#1f5c34;"><span class="swatch-img"></span></div>
 
@@ -487,13 +478,13 @@
                     <span class="size-link" onclick="toggleSizeModal(true, event)">📏 Як виміряти ногу</span>
                 </div>
                 <div class="size-options">
-                    <button class="size-btn" onclick="selectSize(this)">40 (26.5 - 26.7см)</button>
-                    <button class="size-btn" onclick="selectSize(this)">41 (27 - 27.2см)</button>
-                    <button class="size-btn" onclick="selectSize(this)">42 (27.5 - 27.7см)</button>
-                    <button class="size-btn" onclick="selectSize(this)">43 (28,5 - 28,7см)</button>
-                    <button class="size-btn" onclick="selectSize(this)">44 (29 - 29.2см)</button>
-                    <button class="size-btn" onclick="selectSize(this)">45 (30 - 30.2 см)</button>
-                    <button class="size-btn" onclick="selectSize(this)">46 (30.5- 30.7см)</button>
+                    <button class="size-btn" onclick="selectSize(this)">40 (26см)</button>
+                    <button class="size-btn" onclick="selectSize(this)">41 (26,5см)</button>
+                    <button class="size-btn" onclick="selectSize(this)">42 (27.5см)</button>
+                    <button class="size-btn" onclick="selectSize(this)">43 (28см)</button>
+                    <button class="size-btn" onclick="selectSize(this)">44 (28,5см)</button>
+                    <button class="size-btn" onclick="selectSize(this)">45 (29см)</button>
+                    <button class="size-btn" onclick="selectSize(this)">46 (30 см)</button>
                     
                     <button type="button" class="size-unsure-btn" onclick="selectSizeUnsure()">Не впевнений(а) у розмірі — допоможемо підібрати</button>
                 </div>
@@ -560,13 +551,13 @@
         <h2 class="reviews-title">Також дивіться інші кольори</h2>
         <div class="color-showcase-grid">
                         <div class="color-showcase-item showcase-color_0 active" onclick="selectColor('Нубук (лате) 319L', 'color_0')">
-                <img src='319l (4).jpg' alt="Нубук (лате)" onerror="this.style.display='none'"><span>Нубук (лате)</span>
+                <img src='319l (2).jpg' alt="Нубук (лате)" onerror="this.style.display='none'"><span>Нубук (лате)</span>
             </div>
             <div class="color-showcase-item showcase-color_1" onclick="selectColor('Чорна матова шкіра 319sh', 'color_1')">
-                <img src='319sh (1).jpg' alt="Чорна матова шкіра" onerror="this.style.display='none'"><span>Чорна матова шкіра</span>
+                <img src='319sh (3).jpg' alt="Чорна матова шкіра" onerror="this.style.display='none'"><span>Чорна матова шкіра</span>
             </div>
             <div class="color-showcase-item showcase-color_2" onclick="selectColor('Сіра замша с чорною підошвою 319gzb', 'color_2')">
-                <img src='319gz (3).jpg' alt="Сіра замша с чорною підошвою" onerror="this.style.display='none'"><span>Сіра замша с чорною підошвою</span>
+                <img src='319gz (1).jpg' alt="Сіра замша с чорною підошвою" onerror="this.style.display='none'"><span>Сіра замша с чорною підошвою</span>
             </div>
             <div class="color-showcase-item showcase-color_3" onclick="selectColor('Чорна шкіра 319f', 'color_3')">
                 <img src='319f (1).jpg' alt="Чорна шкіра" onerror="this.style.display='none'"><span>Чорна шкіра</span>
@@ -759,9 +750,9 @@
 
 <script>
     const productImages = {
-                'color_0': ['319l (4).jpg', '319l (5).jpg', '319l (6).jpg', '319l (1).jpg', '319l (2).jpg', '319l (3).jpg'],
-        'color_1': ['319sh (1).jpg', '319sh (2).jpg', '319sh (3).jpg'],
-        'color_2': ['319gz (3).jpg', '319gz (4).jpg', '319gz (5).jpg', '319gz (6).jpg', '319gz (1).jpg', '319gz (2).jpg'],
+                'color_0': ['319l (2).jpg', '319l (3).jpg', '319l (4).jpg', '319l (5).jpg', '319l (6).jpg', '319l (1).jpg'],
+        'color_1': ['319sh (3).jpg', '319sh (2).jpg', '319sh (1).jpg'],
+        'color_2': ['319gz (1).jpg', '319gz (2).jpg', '319gz (3).jpg', '319gz (4).jpg', '319gz (5).jpg', '319gz (6).jpg'],
         'color_3': ['319f (1).jpg', '319f (2).jpg', '319f (3).jpg', '319f (4).jpg'],
         'color_4': ['319zpgex (2).jpg', '319zpgex (3).jpg', '319zpgex (4).jpg', '319zpgex (5).jpg', '319zpgex (6).jpg', '319zpgex (7).jpg', '319zpgex (1).jpg'],
 
