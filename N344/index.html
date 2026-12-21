@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Туфлі Braxton з натуральної шкіри та зам | PARA footwear</title>
     <meta name="description" content="Елегантні та комфортні туфлі на кожен день. Виконані повністю з преміальних натуральних матеріалів для максимальної зручності.">
+    <meta name="para:status" content="out_of_stock">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PARA footwear">
     <meta property="og:locale" content="uk_UA">
@@ -180,7 +181,6 @@
         .np-item { padding: 12px 14px; border-bottom: 1px solid #eee; cursor: pointer; font-size: 14px; transition: 0.2s; line-height: 1.3; }
         .np-item:hover { background: #f8f8f8; color: #b17b44; }
 
-        /* ===== Форма замовлення: влазить у екран телефона і гортається ===== */
         #orderModal, #sizeGuideModal { align-items: flex-start; height: 100vh; height: 100dvh; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
         #orderModal .modal-content, #sizeGuideModal .modal-content { margin: auto; }
         body:has(#orderModal[style*="flex"]), body:has(#sizeGuideModal[style*="flex"]) { overflow: hidden; }
@@ -238,7 +238,6 @@
             .mobile-sticky-buy .buy-btn { padding: 14px; margin: 0; width: auto; flex-grow: 1; font-size: 16px; animation: none; box-shadow: none;}
         }
 
-        /* ===== Перехід у каталог ===== */
         .header-right { display: flex; align-items: center; gap: 18px; }
         .header-catalog { display: inline-flex; align-items: center; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 14px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; white-space: nowrap; transition: 0.2s; }
         .header-catalog:hover { background: #b17b44; border-color: #b17b44; }
@@ -253,7 +252,6 @@
             .catalog-cta { padding-bottom: 110px; }
         }
 
-        /* ===== Новий дизайн (v14) ===== */
         html, body { background: #fff; color: #2b2b2b; }
         header { box-shadow: none; padding: 16px 0; }
         .container { margin: 28px auto; box-shadow: none; border-radius: 0; background: transparent; overflow: visible; gap: 40px; padding: 0 20px; flex-wrap: nowrap; }
@@ -291,6 +289,14 @@
         .size-link { font-size: 13px; font-weight: 600; text-decoration: none; border-bottom: 1px dashed #b17b44; }
 
         .buy-btn { text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 700; padding: 18px; border-radius: 14px; }
+        .buy-btn.is-disabled, .buy-btn:disabled { background: #cfcdc8 !important; color: #555 !important; cursor: not-allowed; animation: none !important; box-shadow: none !important; }
+        .in-stock.is-out { background: #fdecec; color: #b3261e; }
+        .out-hint { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #f5f3f0; color: #555; font-size: 13.5px; text-align: center; line-height: 1.45; }
+        .out-hint a { color: #b17b44; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #b17b44; }
+        .color-circle[data-status="hidden"], .color-showcase-item[data-status="hidden"] { display: none !important; }
+        .color-circle[data-status="out_of_stock"] .swatch-img, .color-showcase-item[data-status="out_of_stock"] img { opacity: 0.45; filter: grayscale(0.5); }
+        .color-circle[data-status="out_of_stock"] .swatch-img { position: relative; }
+        .color-circle[data-status="out_of_stock"] .swatch-img::after { content: "×"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: rgba(17,17,17,0.72); color: #fff; font-size: 15px; font-weight: 700; line-height: 22px; text-align: center; }
         .pulse-btn { animation: none; box-shadow: 0 8px 20px rgba(17,17,17,0.18); }
         .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
         .trust-item { background: #f5f3f0; border-radius: 12px; padding: 10px 6px; text-align: center; line-height: 1.3; }
@@ -330,7 +336,6 @@
             .mobile-sticky-buy .buy-btn { border-radius: 12px; font-size: 16px; padding: 15px; box-shadow: none; }
         }
 
-        /* ===== Логотип у шапці ===== */
         .header-logo-link { display: block; }
         .header-logo-img { display: none; }
         .header-logo-link.has-logo .header-logo-img { display: block; height: 36px; width: auto; max-width: 58vw; object-fit: contain; }
@@ -341,7 +346,6 @@
         header.header-light .header-catalog:hover { color: #fff; }
         @media (max-width: 768px) { .header-logo-link.has-logo .header-logo-img { height: 30px; } }
 
-        /* ===== Футер ===== */
         .site-footer { text-align: center; padding: 28px 20px 40px; border-top: 1px solid #eceae6; color: #8a8a8a; font-size: 13px; }
         .ig-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; margin-bottom: 12px; border: 1px solid #e2e0dc; border-radius: 999px; color: #111; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
         .ig-link:hover { border-color: #b17b44; color: #b17b44; }
@@ -351,7 +355,6 @@
             .site-footer { padding-bottom: 110px; }
         }
 
-        /* ===== Галерея на комп'ютері: велике фото і перегляд на весь екран ===== */
         #lightboxImage { cursor: zoom-in; transition: transform 0.15s ease-out; }
         #lightboxImage.zoomed { cursor: zoom-out; transform: scale(2.2); }
         .lb-arrow { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: none; background: rgba(255,255,255,0.16); color: #fff; font-size: 24px; cursor: pointer; z-index: 2100; transition: 0.2s; align-items: center; justify-content: center; }
@@ -377,14 +380,12 @@
             .lb-arrow { display: flex; }
         }
 
-        /* ===== Розмір не обов'язковий ===== */
         .size-unsure-btn { grid-column: 1 / -1; flex: 1 0 100%; padding: 12px; border: 1px dashed #c9b79f; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: #8a6a43; cursor: pointer; font-family: inherit; transition: 0.2s; }
         .size-unsure-btn:hover { border-color: #b17b44; color: #b17b44; }
         .size-unsure-btn.active { background: #111; border: 1px solid #111; color: #fff; }
         #orderModal .form-group select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; background: #fff; font-family: inherit; outline: none; transition: 0.2s; }
         #orderModal .form-group select:focus { border-color: #b17b44; box-shadow: 0 0 0 3px rgba(177,123,68,0.12); }
 
-        /* ===== Інструкція «Як виміряти ногу» ===== */
         #sizeGuideModal .measure-modal { max-width: 600px; text-align: left; }
         .measure-wrap { display: flex; gap: 22px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
         .measure-wrap svg { width: 220px; max-width: 100%; height: auto; flex: 0 0 auto; background: #f5f3f0; border-radius: 16px; padding: 8px; }
@@ -395,7 +396,6 @@
         .measure-cta { display: block; width: 100%; margin-top: 14px; padding: 15px; border: none; border-radius: 12px; background: #111; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: 0.2s; }
         .measure-cta:hover { background: #b17b44; }
 
-        /* ===== Вибір кольору: квадратики з фото (як у Adidas), назва над ними ===== */
         .color-title { display: block; margin-bottom: 10px; line-height: 1.4; }
         .color-title .colorNameDisplay { font-weight: 800; }
         .color-options { gap: 10px; margin-bottom: 18px; }
@@ -460,7 +460,7 @@
                     
                     <span class="price-new">3100 ₴</span>
                 </div>
-                <span class="in-stock">В наявності</span>
+                <span class="in-stock" id="stockBadge">В наявності</span>
             </div>
             
             <p class="description">Елегантні та комфортні туфлі на кожен день. Виконані повністю з преміальних натуральних матеріалів для максимальної зручності.</p>
@@ -468,7 +468,7 @@
             <div class="color-block">
                 <div class="selector-title color-title">Колір: <span class="colorNameDisplay" style="color:#b17b44">Чорна замша N344zb</span></div>
                 <div class="color-options">
-                                        <div class="color-circle color-color_0 active" onclick="selectColor('Чорна замша N344zb', 'color_0')" title="Чорна замша N344zb" aria-label="Чорна замша N344zb" style="--photo:url('DSC_0333.jpg');--swatch:#111111;"><span class="swatch-img"></span></div>
+                                        <div class="color-circle color-color_0 active" data-status="in_stock" onclick="selectColor('Чорна замша N344zb', 'color_0')" title="Чорна замша N344zb" aria-label="Чорна замша N344zb" style="--photo:url('DSC_0333.jpg');--swatch:#111111;"><span class="swatch-img"></span></div>
 
                 </div>
             </div>
@@ -491,7 +491,8 @@
                 </div>
             </div>
 
-            <button class="buy-btn pulse-btn desktop-only" onclick="openOrderModal()">Оформити замовлення</button>
+            <button class="buy-btn pulse-btn desktop-only" id="desktopBuyBtn" onclick="openOrderModal()">Оформити замовлення</button>
+            <div class="out-hint" id="outOfStockHint"></div>
             <div class="trust-row">
                 <div class="trust-item"><b>Оплата при отриманні</b><span>без передоплат</span></div>
                 <div class="trust-item"><b>Примірка</b><span>у відділенні пошти</span></div>
@@ -551,7 +552,7 @@
     <div class="color-showcase-section fade-in-section">
         <h2 class="reviews-title">Також дивіться інші кольори</h2>
         <div class="color-showcase-grid">
-                        <div class="color-showcase-item showcase-color_0 active" onclick="selectColor('Чорна замша N344zb', 'color_0')">
+                        <div class="color-showcase-item showcase-color_0 active" data-status="in_stock" onclick="selectColor('Чорна замша N344zb', 'color_0')">
                 <img src='DSC_0333.jpg' alt="Чорна замша N344zb" onerror="this.style.display='none'"><span>Чорна замша N344zb</span>
             </div>
 
@@ -591,7 +592,7 @@
             
             <span class="st-new">3100 ₴</span>
         </div>
-        <button class="buy-btn" onclick="openOrderModal()">🛒 Купити</button>
+        <button class="buy-btn" id="mobileBuyBtn" onclick="openOrderModal()">🛒 Купити</button>
     </div>
 
     <div id="orderModal" class="modal" onclick="closeOrderModal(event)">
@@ -745,6 +746,7 @@
 
     let activeColorKey = 'color_0';
     let activeColorName = 'Чорна замша N344zb';
+    const MODEL_STATUS = 'out_of_stock';
     let activeSize = '';
     const SIZE_HELP = 'Не впевнений(а) — допоможіть обрати';
     let currentSlideIndex = 0;
@@ -782,12 +784,60 @@
         clearFieldErrors();
     }
 
+    function isCurrentColorOut() {
+        const c = document.querySelector('.color-circle.color-' + activeColorKey);
+        const st = c ? (c.dataset.status || 'in_stock') : 'in_stock';
+        return st === 'out_of_stock' || st === 'hidden';
+    }
+
+    function isOrderUnavailable() {
+        return MODEL_STATUS !== 'in_stock' || isCurrentColorOut();
+    }
+
+    function updateAvailabilityUI() {
+        const colorOut = isCurrentColorOut();
+        const unavailable = isOrderUnavailable();
+        const badge = document.getElementById('stockBadge');
+        if (badge) {
+            badge.textContent = unavailable ? 'Немає в наявності' : 'В наявності';
+            badge.classList.toggle('is-out', unavailable);
+        }
+        document.querySelectorAll('.colorNameDisplay').forEach(el => {
+            el.innerText = (colorOut && MODEL_STATUS === 'in_stock')
+                ? (activeColorName + ' (немає в наявності)')
+                : activeColorName;
+        });
+        const dBtn = document.getElementById('desktopBuyBtn');
+        const mBtn = document.getElementById('mobileBuyBtn');
+        if (dBtn) {
+            dBtn.disabled = unavailable;
+            dBtn.classList.toggle('is-disabled', unavailable);
+            dBtn.textContent = unavailable ? 'Немає в наявності' : 'Оформити замовлення';
+        }
+        if (mBtn) {
+            mBtn.disabled = unavailable;
+            mBtn.classList.toggle('is-disabled', unavailable);
+            mBtn.textContent = unavailable ? 'Немає в наявності' : '🛒 Купити';
+        }
+        const hint = document.getElementById('outOfStockHint');
+        if (hint) {
+            if (MODEL_STATUS !== 'in_stock') {
+                hint.innerHTML = 'Тимчасово немає в наявності. <a href="https://para-footwear.github.io/">Дивитись інші моделі ›</a>';
+                hint.style.display = 'block';
+            } else if (colorOut) {
+                hint.textContent = 'Цього кольору зараз немає в наявності — оберіть інший колір вище.';
+                hint.style.display = 'block';
+            } else {
+                hint.style.display = 'none';
+            }
+        }
+    }
+
     function selectColor(name, key) {
         activeColorKey = key;
         activeColorName = name;
         currentSlideIndex = 0;
         
-        document.querySelectorAll('.colorNameDisplay').forEach(el => el.innerText = name);
         document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('active'));
         document.querySelectorAll('.color-'+key).forEach(c => c.classList.add('active'));
         
@@ -795,6 +845,7 @@
         const showcaseItem = document.querySelector('.showcase-'+key);
         if(showcaseItem) showcaseItem.classList.add('active');
 
+        updateAvailabilityUI();
         renderGallery();
         if (pageReady) document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -1042,6 +1093,7 @@
     }
 
     function openOrderModal() { 
+        if (isOrderUnavailable()) return;
         const m = document.getElementById('orderModal');
         if (m.style.display === 'flex') return;
 
@@ -1516,15 +1568,21 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const variantIndex = urlParams.get('v');
-    
+    const firstAvailableBtn = document.querySelector('.color-circle[data-status="in_stock"]')
+        || document.querySelector('.color-circle:not([data-status="hidden"])');
+
     if (variantIndex !== null) {
         const targetClass = '.color-color_' + (parseInt(variantIndex, 10) - 1);
         const targetBtn = document.querySelector(targetClass);
-        if (targetBtn) {
+        if (targetBtn && targetBtn.dataset.status !== 'hidden') {
             targetBtn.click();
+        } else if (firstAvailableBtn) {
+            firstAvailableBtn.click();
         } else {
             selectColor('Чорна замша N344zb', 'color_0');
         }
+    } else if (firstAvailableBtn) {
+        firstAvailableBtn.click();
     } else {
         selectColor('Чорна замша N344zb', 'color_0');
     }
