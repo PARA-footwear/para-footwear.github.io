@@ -5,11 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PARA footwear | Офіційний каталог</title>
     <meta name="description" content="Каталог взуття PARA footwear: натуральна шкіра від українських виробників. Оплата при отриманні, примірка у відділенні.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PARA footwear">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:title" content="PARA footwear | Офіційний каталог взуття з натуральної шкіри">
+    <meta property="og:description" content="Каталог взуття PARA footwear: натуральна шкіра від українських виробників. Оплата при отриманні, примірка у відділенні.">
+    <meta property="og:url" content="https://para-footwear.github.io/">
+    <meta property="og:image" content="https://para-footwear.github.io/craft1.jpg">
+    <meta property="og:image:secure_url" content="https://para-footwear.github.io/craft1.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://para-footwear.github.io/craft1.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" href="favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="favicon.png">
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '803291489486527');
+    fbq('track', 'PageView');
+    </script>
+    <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+    var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+    ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load('D70IBKJC77U40DKB0MIG');
+      ttq.page();
+    }(window, document, 'ttq');
+    </script>
     <style>
         :root { --accent: #b17b44; --ink: #111; --text: #2b2b2b; --muted: #777; --panel: #f5f3f0; --line: #e2e0dc; --dark: #1a1a1a; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -27,6 +58,16 @@
         .brand.has-logo .brand-text { display: none; }
         .header-info { font-size: 13px; color: #ccc; font-weight: 500; }
         header.light .header-info { color: #666; }
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .header-contact {
+            display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+            color: #fff; border: 1px solid rgba(255,255,255,0.32); border-radius: 999px;
+            padding: 7px 14px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: 0.2s;
+        }
+        .header-contact:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+        header.light .header-contact { color: #111; border-color: rgba(0,0,0,0.22); }
+        header.light .header-contact:hover { color: #fff; }
+        .header-contact svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; flex-shrink: 0; }
 
         .hero { max-width: 1400px; margin: 0 auto; padding: 44px 20px 0; }
         .hero h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; color: var(--ink); line-height: 1.15; }
@@ -43,8 +84,7 @@
         .sort { padding: 13px 12px; border: 1px solid var(--line); border-radius: 14px; font-size: 15px; background: #fff; outline: none; cursor: pointer; max-width: 46%; }
         .search input:focus, .sort:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(177,123,68,0.12); }
 
-        .chips { max-width: 1400px; margin: 16px auto 0; padding: 0 20px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-        .chips::-webkit-scrollbar { display: none; }
+        .chips { max-width: 1400px; margin: 16px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
         .chip { flex: 0 0 auto; border: 1px solid var(--line); background: #fff; color: #333; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; font-family: inherit; }
         .chip small { color: #999; font-weight: 600; margin-left: 5px; font-size: 12px; }
         .chip:hover { border-color: var(--accent); color: var(--accent); }
@@ -58,8 +98,10 @@
         .card { display: flex; flex-direction: column; text-decoration: none; color: inherit; min-width: 0; }
         .card-media { position: relative; aspect-ratio: 1 / 1; background: var(--panel); border-radius: 16px; overflow: hidden; }
         .card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-        .card:hover .card-media img { transform: scale(1.04); }
-        .badge { position: absolute; top: 12px; left: 12px; background: #fff; color: #b3261e; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+        .card-media img.card-img-alt { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; z-index: 1; }
+        .card.alt-ready:hover .card-media img.card-img-alt { opacity: 1; }
+        .card:hover .card-media img:not(.card-img-alt) { transform: scale(1.04); }
+        .badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: #fff; color: #b3261e; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
         .card-body { padding: 12px 4px 0; display: flex; flex-direction: column; gap: 2px; flex: 1; }
         .card-title { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.35; }
         .card-color { font-size: 15px; color: var(--ink); font-weight: 800; line-height: 1.3; }
@@ -81,7 +123,8 @@
         .about h2 { font-size: 30px; font-weight: 800; color: var(--accent); letter-spacing: -0.3px; margin-bottom: 16px; }
         .about-main { font-size: 17px; font-weight: 600; max-width: 760px; margin: 0 auto; line-height: 1.65; }
         .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 40px; text-align: left; }
-        .feature { background: rgba(255,255,255,0.06); padding: 26px; border-radius: 18px; }
+        .feature { background: rgba(255,255,255,0.06); padding: 20px; border-radius: 18px; display: flex; flex-direction: column; }
+        .feature-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 16px; display: block; background: #262626; }
         .feature h3 { font-size: 17px; margin-bottom: 10px; color: #fff; }
         .feature p { font-size: 14.5px; color: #bdbdbd; line-height: 1.7; }
         .about-foot { margin-top: 40px; font-size: 16px; font-weight: 800; color: var(--accent); }
@@ -126,7 +169,21 @@
             .grid.cols-1 .card-old { font-size: 14px; }
             .grid.cols-1 .card-go { width: 38px; height: 38px; font-size: 20px; }
             .hero { padding-top: 22px; }
+            .chips { padding: 0 12px; gap: 6px; }
+            .chip { padding: 8px 13px; font-size: 13px; }
+            .header-contact { padding: 6px 11px; font-size: 12.5px; }
         }
+
+        .to-top {
+            position: fixed; right: 18px; bottom: 20px; z-index: 90;
+            width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(17,17,17,0.88); color: #fff; font-size: 20px; font-weight: 700;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.24); backdrop-filter: blur(8px);
+            opacity: 0; pointer-events: none; transform: translateY(10px); transition: 0.2s;
+        }
+        .to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .to-top:hover { background: var(--accent); border-color: var(--accent); }
     </style>
 </head>
 <body>
@@ -136,7 +193,13 @@
                 <img class="brand-img" id="brandImg" alt="PARA footwear">
                 <span class="brand-text">PARA <span>footwear</span></span>
             </a>
-            <div class="header-info">⌚ Щодня 10:00 - 20:00</div>
+            <div class="header-right">
+                <div class="header-info">⌚ Щодня 10:00 - 20:00</div>
+                <a class="header-contact" href="https://ig.me/m/para.footwear" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+                    <span>Написати нам</span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -184,14 +247,17 @@
             <p class="about-main">PARA — взуття, розраховане на роки. Ми особисто відбираємо найкращі моделі від українських виробників, які проходять жорстку перевірку на якість та міцність.</p>
             <div class="features">
                 <div class="feature">
+                    <img class="feature-img" src="craft1.jpg" alt="Натуральна шкіра, нубук та замша" loading="lazy" decoding="async">
                     <h3>100% натуральність</h3>
                     <p>Тільки шкіра, нубук та замша. Жодного пластику чи замінників — вони просто не витримують реальних навантажень так, як натуральний матеріал.</p>
                 </div>
                 <div class="feature">
+                    <img class="feature-img" src="craft2.jpg" alt="Ручна робота українських майстрів" loading="lazy" decoding="async">
                     <h3>Витривалість</h3>
                     <p>Поки мас-маркет втрачає вигляд за сезон, наше взуття служить роками. Це робота українських майстрів із запасом міцності, що значно випереджає стандарти популярних брендів.</p>
                 </div>
                 <div class="feature">
+                    <img class="feature-img" src="craft3.jpg" alt="Точний крій та надійні шви" loading="lazy" decoding="async">
                     <h3>Раціональний вибір</h3>
                     <p>Найкращий внесок в екологію — це річ, яку не доведеться викидати за рік. Якісна шкіра — це інвестиція у довговічність, а не в одноразові речі.</p>
                 </div>
@@ -203,6 +269,7 @@
         <a class="ig-link" href="https://www.instagram.com/para.footwear/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg><span>@para.footwear</span></a>
         <div>© <span id="year"></span> PARA footwear</div>
     </footer>
+    <button type="button" class="to-top" id="toTopBtn" aria-label="На початок" title="Догори">↑</button>
 
     <script>
         // ===== Налаштування (можна міняти) =====
@@ -214,7 +281,7 @@
         };
         // ========================================
 
-        const CACHE_KEY = 'para_catalog_v2';
+        const CACHE_KEY = 'para_catalog_v3';
         const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="100%" height="100%" fill="#f5f3f0"/><text x="50%" y="50%" fill="#b17b44" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle">PARA</text></svg>');
         const state = { cols: 2, cat: decodeURIComponent(location.hash.slice(1)) || 'all', q: '', sort: 'default', config: {}, products: {}, loading: true, failed: false };
         const $ = id => document.getElementById(id);
@@ -250,7 +317,8 @@
                     const pn = num(p.price), on = num(p.old);
                     cards.push({
                         href: f + '/?v=' + (i + 1), cats: cats[f], name: p.name, color: v.name,
-                        img: imgUrl(f, v.img), price: p.price, old: on > pn ? p.old : '', pn,
+                        img: imgUrl(f, v.img), img2: v.img2 ? imgUrl(f, v.img2) : '',
+                        price: p.price, old: on > pn ? p.old : '', pn,
                         discount: on > pn && pn > 0 ? Math.round((1 - pn / on) * 100) : 0
                     });
                 });
@@ -286,7 +354,7 @@
             }
 
             let html = list.map(c => `
-                <a href="${esc(c.href)}" class="card">
+                <a href="${esc(c.href)}" class="card"${c.img2 ? ` data-img2="${esc(c.img2)}"` : ''}>
                     <div class="card-media">
                         <img src="${esc(c.img)}" alt="${esc(c.name)} — ${esc(c.color)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=PLACEHOLDER">
                         ${c.discount >= 1 ? '<span class="badge">−' + c.discount + '%</span>' : ''}
@@ -324,21 +392,33 @@
             const imgs = {};
             const block = html.match(/const productImages\s*=\s*\{([\s\S]*?)\};/);
             if (block) {
-                const re = /['"](color_\d+)['"]\s*:\s*\[\s*['"]([^'"]+)['"]/g;
+                const re = /['"](color_\d+)['"]\s*:\s*\[([\s\S]*?)\]/g;
                 let m;
-                while ((m = re.exec(block[1]))) imgs[m[1]] = m[2];
+                while ((m = re.exec(block[1]))) {
+                    const arr = [];
+                    const ir = /['"]([^'"]+)['"]/g;
+                    let im;
+                    while ((im = ir.exec(m[2]))) arr.push(im[1]);
+                    imgs[m[1]] = arr;
+                }
             }
             const variants = [], seen = new Set();
             doc.querySelectorAll('.color-circle').forEach(c => {
                 const m = (c.getAttribute('onclick') || '').match(/selectColor\('([^']+)',\s*'([^']+)'\)/);
                 if (m && !seen.has(m[2])) {
                     seen.add(m[2]);
-                    variants.push({ name: c.getAttribute('title') || m[1], img: imgs[m[2]] || '' });
+                    const arr = imgs[m[2]] || [];
+                    const entry = { name: c.getAttribute('title') || m[1], img: arr[0] || '' };
+                    if (arr[1]) entry.img2 = arr[1];
+                    variants.push(entry);
                 }
             });
             if (!variants.length) {
-                const first = Object.values(imgs)[0] || (Array.from(doc.querySelectorAll('img')).map(i => i.getAttribute('src')).find(Boolean) || '');
-                variants.push({ name: 'Стандарт', img: first });
+                const firstArr = Object.values(imgs)[0] || [];
+                const first = firstArr[0] || (Array.from(doc.querySelectorAll('img')).map(i => i.getAttribute('src')).find(Boolean) || '');
+                const entry = { name: 'Стандарт', img: first };
+                if (firstArr[1]) entry.img2 = firstArr[1];
+                variants.push(entry);
             }
             return { name, price, old, variants };
         }
@@ -365,28 +445,43 @@
             const hadCache = loadCache();
             render();
             try {
-                const r = await fetch('./config.json', { cache: 'no-cache' });
-                if (!r.ok) throw new Error('config.json ' + r.status);
-                state.config = await r.json();
+                const [cfgRes, catRes] = await Promise.all([
+                    fetch('./config.json', { cache: 'no-cache' }),
+                    fetch('./catalog.json', { cache: 'no-cache' }).catch(() => null)
+                ]);
+                if (!cfgRes.ok) throw new Error('config.json ' + cfgRes.status);
+                state.config = await cfgRes.json();
+
+                if (catRes && catRes.ok) {
+                    try {
+                        const catData = await catRes.json();
+                        if (catData && catData.products && typeof catData.products === 'object') {
+                            Object.assign(state.products, catData.products);
+                        }
+                    } catch (e) {}
+                }
             } catch (e) {
                 console.error(e);
                 if (!hadCache) { state.failed = true; state.loading = false; render(); return; }
             }
             const { order } = folderMap();
             Object.keys(state.products).forEach(f => { if (!order.includes(f)) delete state.products[f]; });
-            render();
 
-            let queued = 0;
-            const schedule = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; render(); }); };
-            await runPool(order, 6, async f => {
-                try {
-                    const r = await fetch('./' + f + '/index.html');
-                    if (r.status === 404) { if (state.products[f]) { delete state.products[f]; schedule(); } return; }
-                    if (!r.ok) return;
-                    const p = parseProduct(await r.text());
-                    if (JSON.stringify(p) !== JSON.stringify(state.products[f])) { state.products[f] = p; schedule(); }
-                } catch (e) { console.error('Помилка з папкою ' + f, e); }
-            });
+            const missing = order.filter(f => !state.products[f]);
+            if (missing.length) {
+                render();
+                let queued = 0;
+                const schedule = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; render(); }); };
+                await runPool(missing, 6, async f => {
+                    try {
+                        const r = await fetch('./' + f + '/index.html');
+                        if (r.status === 404) { if (state.products[f]) { delete state.products[f]; schedule(); } return; }
+                        if (!r.ok) return;
+                        const p = parseProduct(await r.text());
+                        if (JSON.stringify(p) !== JSON.stringify(state.products[f])) { state.products[f] = p; schedule(); }
+                    } catch (e) { console.error('Помилка з папкою ' + f, e); }
+                });
+            }
             state.loading = false;
             saveCache();
             render();
@@ -425,6 +520,32 @@
             $('searchInput').addEventListener('input', e => { state.q = e.target.value; render(); });
             $('sortSelect').addEventListener('change', e => { state.sort = e.target.value; render(); });
             window.addEventListener('hashchange', () => { state.cat = decodeURIComponent(location.hash.slice(1)) || 'all'; render(); });
+
+            const toTopBtn = $('toTopBtn');
+            if (toTopBtn) {
+                const toggleTop = () => toTopBtn.classList.toggle('show', window.scrollY > 420);
+                window.addEventListener('scroll', toggleTop, { passive: true });
+                toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+                toggleTop();
+            }
+
+            if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+                $('productGrid').addEventListener('pointerover', e => {
+                    if (e.pointerType && e.pointerType !== 'mouse') return;
+                    const card = e.target.closest('.card[data-img2]');
+                    if (!card) return;
+                    const media = card.querySelector('.card-media');
+                    if (!media || media.querySelector('.card-img-alt')) return;
+                    const altImg = document.createElement('img');
+                    altImg.className = 'card-img-alt';
+                    altImg.alt = '';
+                    altImg.decoding = 'async';
+                    altImg.onload = () => card.classList.add('alt-ready');
+                    altImg.src = card.dataset.img2;
+                    media.appendChild(altImg);
+                });
+            }
+
             init();
         });
     </script>
