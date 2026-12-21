@@ -101,7 +101,11 @@
         .card-media img.card-img-alt { position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s ease; pointer-events: none; z-index: 1; }
         .card.alt-ready:hover .card-media img.card-img-alt { opacity: 1; }
         .card:hover .card-media img:not(.card-img-alt) { transform: scale(1.04); }
-        .badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: #fff; color: #b3261e; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+        .badge { position: absolute; top: 12px; right: 12px; z-index: 2; background: #fff; color: #b3261e; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .badge.badge-out { background: rgba(17,17,17,0.82); color: #fff; font-weight: 700; }
+        .card.is-out .card-media img { opacity: 0.62; filter: grayscale(0.35); }
+        .card.is-out .card-price { color: var(--muted); }
+        .card.is-out .card-go { background: #b8b5b0; }
         .card-body { padding: 12px 4px 0; display: flex; flex-direction: column; gap: 2px; flex: 1; }
         .card-title { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.35; }
         .card-color { font-size: 15px; color: var(--ink); font-weight: 800; line-height: 1.3; }
@@ -281,7 +285,7 @@
         };
         // ========================================
 
-        const CACHE_KEY = 'para_catalog_v3';
+        const CACHE_KEY = 'para_catalog_v4';
         const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="100%" height="100%" fill="#f5f3f0"/><text x="50%" y="50%" fill="#b17b44" font-family="sans-serif" font-size="28" font-weight="700" text-anchor="middle">PARA</text></svg>');
         const state = { cols: 2, cat: decodeURIComponent(location.hash.slice(1)) || 'all', q: '', sort: 'default', config: {}, products: {}, loading: true, failed: false };
         const $ = id => document.getElementById(id);
@@ -312,14 +316,17 @@
             const cards = [];
             for (const f of order) {
                 const p = state.products[f];
-                if (!p) continue;
+                if (!p || p.status === 'hidden') continue;
                 p.variants.forEach((v, i) => {
+                    if (v.status === 'hidden') return;
+                    const outOfStock = p.status === 'out_of_stock' || v.status === 'out_of_stock';
                     const pn = num(p.price), on = num(p.old);
                     cards.push({
                         href: f + '/?v=' + (i + 1), cats: cats[f], name: p.name, color: v.name,
                         img: imgUrl(f, v.img), img2: v.img2 ? imgUrl(f, v.img2) : '',
                         price: p.price, old: on > pn ? p.old : '', pn,
-                        discount: on > pn && pn > 0 ? Math.round((1 - pn / on) * 100) : 0
+                        outOfStock,
+                        discount: (!outOfStock && on > pn && pn > 0) ? Math.round((1 - pn / on) * 100) : 0
                     });
                 });
             }
@@ -346,18 +353,21 @@
             if (state.sort !== 'default') {
                 const asc = state.sort === 'asc';
                 list = list.slice().sort((a, b) => {
+                    if (a.outOfStock !== b.outOfStock) return a.outOfStock ? 1 : -1;
                     if (!a.pn && !b.pn) return 0;
                     if (!a.pn) return 1;          // без ціни — в кінець
                     if (!b.pn) return -1;
                     return asc ? a.pn - b.pn : b.pn - a.pn;
                 });
+            } else {
+                list = list.filter(c => !c.outOfStock).concat(list.filter(c => c.outOfStock));
             }
 
             let html = list.map(c => `
-                <a href="${esc(c.href)}" class="card"${c.img2 ? ` data-img2="${esc(c.img2)}"` : ''}>
+                <a href="${esc(c.href)}" class="card${c.outOfStock ? ' is-out' : ''}"${c.img2 ? ` data-img2="${esc(c.img2)}"` : ''}>
                     <div class="card-media">
                         <img src="${esc(c.img)}" alt="${esc(c.name)} — ${esc(c.color)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=PLACEHOLDER">
-                        ${c.discount >= 1 ? '<span class="badge">−' + c.discount + '%</span>' : ''}
+                        ${c.outOfStock ? '<span class="badge badge-out">Немає в наявності</span>' : (c.discount >= 1 ? '<span class="badge">−' + c.discount + '%</span>' : '')}
                     </div>
                     <div class="card-body">
                         <div class="card-title">${esc(c.name)}</div>
@@ -386,6 +396,7 @@
             const doc = new DOMParser().parseFromString(html, 'text/html');
             const t = el => el ? el.textContent.trim() : '';
             const name = t(doc.querySelector('h1')) || 'Взуття PARA';
+            const status = doc.querySelector('meta[name="para:status"]')?.getAttribute('content') || 'in_stock';
             const price = t(doc.querySelector('.price-new') || doc.querySelector('.st-new'));
             const old = t(doc.querySelector('.price-old') || doc.querySelector('.st-old'));
 
@@ -408,8 +419,10 @@
                 if (m && !seen.has(m[2])) {
                     seen.add(m[2]);
                     const arr = imgs[m[2]] || [];
+                    const vSt = c.getAttribute('data-status') || 'in_stock';
                     const entry = { name: c.getAttribute('title') || m[1], img: arr[0] || '' };
                     if (arr[1]) entry.img2 = arr[1];
+                    if (vSt !== 'in_stock') entry.status = vSt;
                     variants.push(entry);
                 }
             });
@@ -420,7 +433,9 @@
                 if (firstArr[1]) entry.img2 = firstArr[1];
                 variants.push(entry);
             }
-            return { name, price, old, variants };
+            const res = { name, price, old, variants };
+            if (status !== 'in_stock') res.status = status;
+            return res;
         }
 
         async function runPool(items, limit, worker) {
