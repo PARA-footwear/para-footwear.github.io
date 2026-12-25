@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Чоловічі черевики з натуральної шкіри | PARA footwear</title>
     <meta name="description" content="Стильне та практичне взуття для зимових днів. Модель виконана з натуральних матеріалів (шкіри та нубука) та доповнена теплим хутром всередині. Спеціал">
+    <meta name="para:status" content="in_stock">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="PARA footwear">
     <meta property="og:locale" content="uk_UA">
@@ -272,6 +273,8 @@
         .product-info > .color-block { order: 4; }
         .product-info > #sizeSection { order: 5; }
         .product-info > .buy-btn { order: 6; }
+        .product-info > .out-hint { order: 6; }
+        .product-info > .ask-ig-btn { order: 6; }
         .product-info > .trust-row { order: 7; }
         .product-info > .description { order: 8; margin-top: 26px; }
         .product-info > .delivery-info { order: 9; }
@@ -293,6 +296,29 @@
         .size-link { font-size: 13px; font-weight: 600; text-decoration: none; border-bottom: 1px dashed #b17b44; }
 
         .buy-btn { text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 700; padding: 18px; border-radius: 14px; }
+        .buy-btn.is-disabled, .buy-btn:disabled { background: #cfcdc8 !important; color: #555 !important; cursor: not-allowed; animation: none !important; box-shadow: none !important; }
+        .in-stock.is-out { background: #fdecec; color: #b3261e; }
+        .out-hint { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #f5f3f0; color: #555; font-size: 13.5px; text-align: center; line-height: 1.45; }
+        .out-hint a { color: #b17b44; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #b17b44; }
+        .ask-ig-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 13px 16px; border-radius: 12px; border: 1px solid #e2e0dc; background: #fff; color: #111; text-decoration: none; font-size: 14.5px; font-weight: 600; transition: 0.2s; }
+        .ask-ig-btn:hover { border-color: #b17b44; color: #b17b44; background: #fdfaf7; }
+        .share-btn { margin-left: auto; border: 1px solid #e2e0dc; background: #fff; color: #444; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.2s; white-space: nowrap; }
+        .share-btn:hover { border-color: #b17b44; color: #b17b44; }
+        .photo-counter { position: absolute; top: 12px; left: 12px; z-index: 6; background: rgba(17,17,17,0.72); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none; display: none; }
+        .similar-section { max-width: 1200px; margin: 50px auto 20px; padding: 0 20px; }
+        .similar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .sim-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border: 1px solid #eceae6; border-radius: 14px; overflow: hidden; transition: 0.2s; }
+        .sim-card:hover { border-color: #b17b44; transform: translateY(-2px); }
+        .sim-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f5f3f0; display: block; }
+        .sim-body { padding: 10px 12px 12px; }
+        .sim-name { font-size: 12px; color: #777; line-height: 1.3; margin-bottom: 3px; }
+        .sim-color { font-size: 13.5px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 6px; }
+        .sim-price { font-size: 15px; font-weight: 800; color: #111; }
+        @media (max-width: 768px) { .similar-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+        .color-circle[data-status="hidden"], .color-showcase-item[data-status="hidden"] { display: none !important; }
+        .color-circle[data-status="out_of_stock"] .swatch-img, .color-showcase-item[data-status="out_of_stock"] img { opacity: 0.45; filter: grayscale(0.5); }
+        .color-circle[data-status="out_of_stock"] .swatch-img { position: relative; }
+        .color-circle[data-status="out_of_stock"] .swatch-img::after { content: "×"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%; background: rgba(17,17,17,0.72); color: #fff; font-size: 15px; font-weight: 700; line-height: 22px; text-align: center; }
         .pulse-btn { animation: none; box-shadow: 0 8px 20px rgba(17,17,17,0.18); }
         .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
         .trust-item { background: #f5f3f0; border-radius: 12px; padding: 10px 6px; text-align: center; line-height: 1.3; }
@@ -431,6 +457,7 @@
                 <button class="nav-arrow desktop-only" onclick="scrollGallery(-1)">❮</button>
                 
                 <div class="main-image-container" id="mainImageWrap">
+                    <div class="photo-counter" id="photoCounter"></div>
                     <img id="mainImage" src="" alt="Фото товару" onclick="openLightbox()">
                     <div class="image-pagination" id="imagePagination"></div>
                     <div class="zoom-hint desktop-only">🔍 Натисніть, щоб збільшити</div>
@@ -456,7 +483,8 @@
                     <span class="price-old">4500 ₴</span>
                     <span class="price-new">3950 ₴</span>
                 </div>
-                <span class="in-stock">В наявності</span>
+                <span class="in-stock" id="stockBadge">В наявності</span>
+                <button type="button" class="share-btn" id="shareBtn" onclick="shareProduct()">↗ Поділитися</button>
             </div>
             
             <p class="description">Стильне та практичне взуття для зимових днів. Модель виконана з натуральних матеріалів (шкіри та нубука) та доповнена теплим хутром всередині. Спеціальна підошва з термогуми забезпечує стійкість і безпечне пересування по ожеледиці. Сучасний дизайн легко поєднується з повсякденним гардеробом, додаючи впевненості та мужності вашому образу.</p>
@@ -464,12 +492,12 @@
             <div class="color-block">
                 <div class="selector-title color-title">Колір: <span class="colorNameDisplay" style="color:#b17b44">Чорна гладка шкіра 390</span></div>
                 <div class="color-options">
-                                        <div class="color-circle color-color_0 active" onclick="selectColor('Чорна гладка шкіра 390', 'color_0')" title="Чорна гладка шкіра 390" aria-label="Чорна гладка шкіра 390" style="--photo:url('390 (1).jpg');--swatch:#262626;"><span class="swatch-img"></span></div>
-                    <div class="color-circle color-color_1" onclick="selectColor('Чорна шкіра 390f', 'color_1')" title="Чорна шкіра 390f" aria-label="Чорна шкіра 390f" style="--photo:url('390f (1).jpg');--swatch:#080808;"><span class="swatch-img"></span></div>
-                    <div class="color-circle color-color_2" onclick="selectColor('Жовтий нубук Аляска 3901AL', 'color_2')" title="Жовтий нубук Аляска 3901AL" aria-label="Жовтий нубук Аляска 3901AL" style="--photo:url('390AL (1).jpg');--swatch:#e4bc76;"><span class="swatch-img"></span></div>
-                    <div class="color-circle color-color_3" onclick="selectColor('Коричнева матова шкіра 3901br', 'color_3')" title="Коричнева матова шкіра 3901br" aria-label="Коричнева матова шкіра 3901br" style="--photo:url('390br (1).jpg');--swatch:#635650;"><span class="swatch-img"></span></div>
-                    <div class="color-circle color-color_4" onclick="selectColor('Нубук Лате 3901L', 'color_4')" title="Нубук Лате 3901L" aria-label="Нубук Лате 3901L" style="--photo:url('3901L (1).jpg');--swatch:#7e6546;"><span class="swatch-img"></span></div>
-                    <div class="color-circle color-color_5" onclick="selectColor('Чорна матова шкіра 3901mb', 'color_5')" title="Чорна матова шкіра 3901mb" aria-label="Чорна матова шкіра 3901mb" style="--photo:url('3901mb (1).jpg');--swatch:#454545;"><span class="swatch-img"></span></div>
+                                        <div class="color-circle color-color_0 active" data-status="in_stock" onclick="selectColor('Чорна гладка шкіра 390', 'color_0')" title="Чорна гладка шкіра 390" aria-label="Чорна гладка шкіра 390" style="--photo:url('390 (1).jpg');--swatch:#262626;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_1" data-status="in_stock" onclick="selectColor('Чорна шкіра 390f', 'color_1')" title="Чорна шкіра 390f" aria-label="Чорна шкіра 390f" style="--photo:url('390f (1).jpg');--swatch:#080808;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_2" data-status="in_stock" onclick="selectColor('Жовтий нубук Аляска 3901AL', 'color_2')" title="Жовтий нубук Аляска 3901AL" aria-label="Жовтий нубук Аляска 3901AL" style="--photo:url('390AL (1).jpg');--swatch:#e4bc76;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_3" data-status="in_stock" onclick="selectColor('Коричнева матова шкіра 3901br', 'color_3')" title="Коричнева матова шкіра 3901br" aria-label="Коричнева матова шкіра 3901br" style="--photo:url('390br (1).jpg');--swatch:#635650;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_4" data-status="in_stock" onclick="selectColor('Нубук Лате 3901L', 'color_4')" title="Нубук Лате 3901L" aria-label="Нубук Лате 3901L" style="--photo:url('3901L (1).jpg');--swatch:#7e6546;"><span class="swatch-img"></span></div>
+                    <div class="color-circle color-color_5" data-status="in_stock" onclick="selectColor('Чорна матова шкіра 3901mb', 'color_5')" title="Чорна матова шкіра 3901mb" aria-label="Чорна матова шкіра 3901mb" style="--photo:url('3901mb (1).jpg');--swatch:#454545;"><span class="swatch-img"></span></div>
 
                 </div>
             </div>
@@ -491,7 +519,9 @@
                 </div>
             </div>
 
-            <button class="buy-btn pulse-btn desktop-only" onclick="openOrderModal()">Оформити замовлення</button>
+            <button class="buy-btn pulse-btn desktop-only" id="desktopBuyBtn" onclick="openOrderModal()">Оформити замовлення</button>
+            <div class="out-hint" id="outOfStockHint"></div>
+            <a class="ask-ig-btn" href="https://ig.me/m/para.footwear" target="_blank" rel="noopener">💬 Запитати в Instagram</a>
             <div class="trust-row">
                 <div class="trust-item"><b>Оплата при отриманні</b><span>без передоплат</span></div>
                 <div class="trust-item"><b>Примірка</b><span>у відділенні пошти</span></div>
@@ -551,22 +581,22 @@
     <div class="color-showcase-section fade-in-section">
         <h2 class="reviews-title">Також дивіться інші кольори</h2>
         <div class="color-showcase-grid">
-                        <div class="color-showcase-item showcase-color_0 active" onclick="selectColor('Чорна гладка шкіра 390', 'color_0')">
+                        <div class="color-showcase-item showcase-color_0 active" data-status="in_stock" onclick="selectColor('Чорна гладка шкіра 390', 'color_0')">
                 <img src='390 (1).jpg' alt="Чорна гладка шкіра" onerror="this.style.display='none'"><span>Чорна гладка шкіра</span>
             </div>
-            <div class="color-showcase-item showcase-color_1" onclick="selectColor('Чорна шкіра 390f', 'color_1')">
+            <div class="color-showcase-item showcase-color_1" data-status="in_stock" onclick="selectColor('Чорна шкіра 390f', 'color_1')">
                 <img src='390f (1).jpg' alt="Чорна шкіра" onerror="this.style.display='none'"><span>Чорна шкіра</span>
             </div>
-            <div class="color-showcase-item showcase-color_2" onclick="selectColor('Жовтий нубук Аляска 3901AL', 'color_2')">
+            <div class="color-showcase-item showcase-color_2" data-status="in_stock" onclick="selectColor('Жовтий нубук Аляска 3901AL', 'color_2')">
                 <img src='390AL (1).jpg' alt="Жовтий нубук Аляска" onerror="this.style.display='none'"><span>Жовтий нубук Аляска</span>
             </div>
-            <div class="color-showcase-item showcase-color_3" onclick="selectColor('Коричнева матова шкіра 3901br', 'color_3')">
+            <div class="color-showcase-item showcase-color_3" data-status="in_stock" onclick="selectColor('Коричнева матова шкіра 3901br', 'color_3')">
                 <img src='390br (1).jpg' alt="Коричнева матова шкіра" onerror="this.style.display='none'"><span>Коричнева матова шкіра</span>
             </div>
-            <div class="color-showcase-item showcase-color_4" onclick="selectColor('Нубук Лате 3901L', 'color_4')">
+            <div class="color-showcase-item showcase-color_4" data-status="in_stock" onclick="selectColor('Нубук Лате 3901L', 'color_4')">
                 <img src='3901L (1).jpg' alt="Нубук Лате" onerror="this.style.display='none'"><span>Нубук Лате</span>
             </div>
-            <div class="color-showcase-item showcase-color_5" onclick="selectColor('Чорна матова шкіра 3901mb', 'color_5')">
+            <div class="color-showcase-item showcase-color_5" data-status="in_stock" onclick="selectColor('Чорна матова шкіра 3901mb', 'color_5')">
                 <img src='3901mb (1).jpg' alt="Чорна матова шкіра" onerror="this.style.display='none'"><span>Чорна матова шкіра</span>
             </div>
 
@@ -589,6 +619,11 @@
         </div>
     </div>
 
+    <section class="similar-section fade-in-section" id="similarSection" style="display:none;">
+        <h2 class="reviews-title">Схожі моделі</h2>
+        <div class="similar-grid" id="similarGrid"></div>
+    </section>
+
     <div class="catalog-cta">
         <div class="catalog-cta-inner">
             <h2>Не знайшли свою модель?</h2>
@@ -606,7 +641,7 @@
             <span class="st-old">4500 ₴</span>
             <span class="st-new">3950 ₴</span>
         </div>
-        <button class="buy-btn" onclick="openOrderModal()">🛒 Купити</button>
+        <button class="buy-btn" id="mobileBuyBtn" onclick="openOrderModal()">🛒 Купити</button>
     </div>
 
     <div id="orderModal" class="modal" onclick="closeOrderModal(event)">
@@ -765,6 +800,7 @@
 
     let activeColorKey = 'color_0';
     let activeColorName = 'Чорна гладка шкіра 390';
+    const MODEL_STATUS = 'in_stock';
     let activeSize = '';
     const SIZE_HELP = 'Не впевнений(а) — допоможіть обрати';
     let currentSlideIndex = 0;
@@ -802,12 +838,60 @@
         clearFieldErrors();
     }
 
+    function isCurrentColorOut() {
+        const c = document.querySelector('.color-circle.color-' + activeColorKey);
+        const st = c ? (c.dataset.status || 'in_stock') : 'in_stock';
+        return st === 'out_of_stock' || st === 'hidden';
+    }
+
+    function isOrderUnavailable() {
+        return MODEL_STATUS !== 'in_stock' || isCurrentColorOut();
+    }
+
+    function updateAvailabilityUI() {
+        const colorOut = isCurrentColorOut();
+        const unavailable = isOrderUnavailable();
+        const badge = document.getElementById('stockBadge');
+        if (badge) {
+            badge.textContent = unavailable ? 'Немає в наявності' : 'В наявності';
+            badge.classList.toggle('is-out', unavailable);
+        }
+        document.querySelectorAll('.colorNameDisplay').forEach(el => {
+            el.innerText = (colorOut && MODEL_STATUS === 'in_stock')
+                ? (activeColorName + ' (немає в наявності)')
+                : activeColorName;
+        });
+        const dBtn = document.getElementById('desktopBuyBtn');
+        const mBtn = document.getElementById('mobileBuyBtn');
+        if (dBtn) {
+            dBtn.disabled = unavailable;
+            dBtn.classList.toggle('is-disabled', unavailable);
+            dBtn.textContent = unavailable ? 'Немає в наявності' : 'Оформити замовлення';
+        }
+        if (mBtn) {
+            mBtn.disabled = unavailable;
+            mBtn.classList.toggle('is-disabled', unavailable);
+            mBtn.textContent = unavailable ? 'Немає в наявності' : '🛒 Купити';
+        }
+        const hint = document.getElementById('outOfStockHint');
+        if (hint) {
+            if (MODEL_STATUS !== 'in_stock') {
+                hint.innerHTML = 'Тимчасово немає в наявності. <a href="https://para-footwear.github.io/">Дивитись інші моделі ›</a>';
+                hint.style.display = 'block';
+            } else if (colorOut) {
+                hint.textContent = 'Цього кольору зараз немає в наявності — оберіть інший колір вище.';
+                hint.style.display = 'block';
+            } else {
+                hint.style.display = 'none';
+            }
+        }
+    }
+
     function selectColor(name, key) {
         activeColorKey = key;
         activeColorName = name;
         currentSlideIndex = 0;
         
-        document.querySelectorAll('.colorNameDisplay').forEach(el => el.innerText = name);
         document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('active'));
         document.querySelectorAll('.color-'+key).forEach(c => c.classList.add('active'));
         
@@ -815,6 +899,7 @@
         const showcaseItem = document.querySelector('.showcase-'+key);
         if(showcaseItem) showcaseItem.classList.add('active');
 
+        updateAvailabilityUI();
         renderGallery();
         if (pageReady) document.querySelector('.container').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -872,6 +957,15 @@
         if(!imgs) return;
         
         document.getElementById('mainImage').src = imgs[currentSlideIndex];
+        const cnt = document.getElementById('photoCounter');
+        if (cnt) {
+            if (imgs.length > 1) {
+                cnt.textContent = (currentSlideIndex + 1) + ' / ' + imgs.length;
+                cnt.style.display = 'block';
+            } else {
+                cnt.style.display = 'none';
+            }
+        }
         
         document.querySelectorAll('#imagePagination .dot').forEach((dot, i) => {
             dot.classList.toggle('active', i === currentSlideIndex);
@@ -1061,9 +1155,91 @@
         item.classList.toggle('active');
     }
 
+    const ORDER_DRAFT_KEY = 'para_order_draft_v1';
+    function saveOrderDraft() {
+        try {
+            const del = document.querySelector('input[name="deliveryType"]:checked');
+            const draft = {
+                firstName: document.getElementById('custFirstName')?.value || '',
+                lastName: document.getElementById('custLastName')?.value || '',
+                phone: document.getElementById('custPhone')?.value || '',
+                delivery: del ? del.value : 'np',
+                npCity: document.getElementById('npCity')?.value || '',
+                npWarehouse: document.getElementById('npWarehouse')?.value || '',
+                upCity: document.getElementById('upCity')?.value || '',
+                upPost: document.getElementById('upPost')?.value || '',
+                comment: document.getElementById('custComment')?.value || ''
+            };
+            localStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draft));
+        } catch (e) {}
+    }
+    function restoreOrderDraft() {
+        try {
+            const raw = localStorage.getItem(ORDER_DRAFT_KEY);
+            if (!raw) return;
+            const d = JSON.parse(raw);
+            if (!d || typeof d !== 'object') return;
+            if (d.firstName) document.getElementById('custFirstName').value = d.firstName;
+            if (d.lastName) document.getElementById('custLastName').value = d.lastName;
+            if (d.phone) document.getElementById('custPhone').value = d.phone;
+            if (d.delivery === 'up') {
+                const r = document.querySelector('input[name="deliveryType"][value="up"]');
+                if (r) { r.checked = true; toggleDelivery(); }
+            }
+            if (d.npCity) document.getElementById('npCity').value = d.npCity;
+            if (d.npWarehouse) document.getElementById('npWarehouse').value = d.npWarehouse;
+            if (d.upCity) document.getElementById('upCity').value = d.upCity;
+            if (d.upPost) document.getElementById('upPost').value = d.upPost;
+            if (d.comment) {
+                document.getElementById('custComment').value = d.comment;
+                document.getElementById('commentWrap').style.display = 'block';
+                document.getElementById('commentToggle').style.display = 'none';
+            }
+        } catch (e) {}
+    }
+    function clearOrderDraft() {
+        try { localStorage.removeItem(ORDER_DRAFT_KEY); } catch (e) {}
+    }
+
+    function shareProduct() {
+        const url = window.location.href;
+        const title = 'Чоловічі черевики з натуральної шкіри — ' + activeColorName;
+        if (navigator.share) {
+            navigator.share({ title, url }).catch(() => {});
+            return;
+        }
+        const btn = document.getElementById('shareBtn');
+        const done = () => {
+            if (!btn) return;
+            const old = btn.textContent;
+            btn.textContent = 'Скопійовано ✓';
+            setTimeout(() => { btn.textContent = old; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(() => {});
+        }
+    }
+
     function openOrderModal() { 
+        if (isOrderUnavailable()) return;
         const m = document.getElementById('orderModal');
         if (m.style.display === 'flex') return;
+
+        if (typeof fbq === 'function') {
+            fbq('track', 'InitiateCheckout', {
+                value: Number('3950'),
+                currency: 'UAH',
+                content_name: 'Чоловічі черевики з натуральної шкіри ' + activeColorName
+            });
+        }
+        if (window.ttq) {
+            window.ttq.track('InitiateCheckout', {
+                content_type: 'product',
+                value: Number('3950'),
+                currency: 'UAH',
+                contents: [{ content_id: 'para_item', content_type: 'product', content_name: 'Чоловічі черевики з натуральної шкіри ' + activeColorName }]
+            });
+        }
 
         const summaryEl = document.getElementById('orderSummary');
         summaryEl.style.display = '';
@@ -1079,6 +1255,7 @@
         document.getElementById('successMsg').style.display = 'none';
         document.getElementById('blockedMsg').style.display = 'none';
         resetOrderForm();
+        restoreOrderDraft();
         buildOrderSizeSelect();
         document.getElementById('subBtn').disabled = false;
         document.getElementById('subBtn').innerText = 'Підтвердити замовлення';
@@ -1291,6 +1468,7 @@
                 document.getElementById('orderSummary').style.display = 'none';
                 document.getElementById('orderModal').scrollTop = 0;
                 document.getElementById('mainForm').reset();
+                clearOrderDraft();
             } else {
                 showFormError('Не вдалося відправити замовлення. Спробуйте ще раз.');
                 btn.disabled = false;
@@ -1474,7 +1652,9 @@
                 if (er) er.style.display = 'none';
             }
             showFormError('');
+            saveOrderDraft();
         });
+        form.addEventListener('change', saveOrderDraft);
 
         form.addEventListener('focusin', (ev) => {
             const el = ev.target;
@@ -1536,19 +1716,79 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const variantIndex = urlParams.get('v');
-    
+    const firstAvailableBtn = document.querySelector('.color-circle[data-status="in_stock"]')
+        || document.querySelector('.color-circle:not([data-status="hidden"])');
+
     if (variantIndex !== null) {
         const targetClass = '.color-color_' + (parseInt(variantIndex, 10) - 1);
         const targetBtn = document.querySelector(targetClass);
-        if (targetBtn) {
+        if (targetBtn && targetBtn.dataset.status !== 'hidden') {
             targetBtn.click();
+        } else if (firstAvailableBtn) {
+            firstAvailableBtn.click();
         } else {
             selectColor('Чорна гладка шкіра 390', 'color_0');
         }
+    } else if (firstAvailableBtn) {
+        firstAvailableBtn.click();
     } else {
         selectColor('Чорна гладка шкіра 390', 'color_0');
     }
     pageReady = true;
+
+    if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', {
+            value: Number('3950'),
+            currency: 'UAH',
+            content_name: 'Чоловічі черевики з натуральної шкіри ' + activeColorName,
+            content_type: 'product'
+        });
+    }
+    if (window.ttq) {
+        window.ttq.track('ViewContent', {
+            content_type: 'product',
+            value: Number('3950'),
+            currency: 'UAH',
+            contents: [{ content_id: 'para_item', content_type: 'product', content_name: 'Чоловічі черевики з натуральної шкіри ' + activeColorName }]
+        });
+    }
+
+    (async function loadSimilarModels() {
+        if (location.protocol === 'file:') return;
+        try {
+            const parts = location.pathname.split('/').filter(Boolean);
+            const curFolder = decodeURIComponent(parts[parts.length - 1] || '');
+            const [cfgR, catR] = await Promise.all([
+                fetch('../config.json'),
+                fetch('../catalog.json')
+            ]);
+            if (!cfgR.ok || !catR.ok) return;
+            const cfg = await cfgR.json();
+            const cat = (await catR.json()).products || {};
+            let peers = [];
+            for (const arr of Object.values(cfg)) {
+                if (Array.isArray(arr) && arr.includes(curFolder)) {
+                    peers = peers.concat(arr);
+                }
+            }
+            if (!peers.length) peers = Object.keys(cat);
+            const uniquePeers = Array.from(new Set(peers)).filter(f => f !== curFolder && cat[f] && cat[f].status !== 'hidden' && cat[f].status !== 'out_of_stock');
+            const picked = uniquePeers.slice(0, 4);
+            if (!picked.length) return;
+            const grid = document.getElementById('similarGrid');
+            const sec = document.getElementById('similarSection');
+            if (!grid || !sec) return;
+            const escS = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            grid.innerHTML = picked.map(f => {
+                const p = cat[f];
+                const v = (p.variants || []).find(x => x.status !== 'hidden' && x.status !== 'out_of_stock') || (p.variants || [])[0];
+                if (!v) return '';
+                const img = /^https?:\/\//i.test(v.img) ? v.img : `../${encodeURIComponent(f)}/${encodeURIComponent(v.img)}`;
+                return `<a class="sim-card" href="../${encodeURIComponent(f)}/"><img src="${escS(img)}" alt="${escS(p.name)}" loading="lazy" decoding="async"><div class="sim-body"><div class="sim-name">${escS(p.name)}</div><div class="sim-color">${escS(v.name)}</div><div class="sim-price">${escS(p.price)}</div></div></a>`;
+            }).join('');
+            if (grid.innerHTML.trim()) sec.style.display = 'block';
+        } catch (e) {}
+    })();
 </script>
 
 

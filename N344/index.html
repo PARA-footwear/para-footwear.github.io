@@ -268,6 +268,8 @@
         .product-info > .color-block { order: 4; }
         .product-info > #sizeSection { order: 5; }
         .product-info > .buy-btn { order: 6; }
+        .product-info > .out-hint { order: 6; }
+        .product-info > .ask-ig-btn { order: 6; }
         .product-info > .trust-row { order: 7; }
         .product-info > .description { order: 8; margin-top: 26px; }
         .product-info > .delivery-info { order: 9; }
@@ -293,6 +295,21 @@
         .in-stock.is-out { background: #fdecec; color: #b3261e; }
         .out-hint { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #f5f3f0; color: #555; font-size: 13.5px; text-align: center; line-height: 1.45; }
         .out-hint a { color: #b17b44; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #b17b44; }
+        .ask-ig-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 13px 16px; border-radius: 12px; border: 1px solid #e2e0dc; background: #fff; color: #111; text-decoration: none; font-size: 14.5px; font-weight: 600; transition: 0.2s; }
+        .ask-ig-btn:hover { border-color: #b17b44; color: #b17b44; background: #fdfaf7; }
+        .share-btn { margin-left: auto; border: 1px solid #e2e0dc; background: #fff; color: #444; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.2s; white-space: nowrap; }
+        .share-btn:hover { border-color: #b17b44; color: #b17b44; }
+        .photo-counter { position: absolute; top: 12px; left: 12px; z-index: 6; background: rgba(17,17,17,0.72); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none; display: none; }
+        .similar-section { max-width: 1200px; margin: 50px auto 20px; padding: 0 20px; }
+        .similar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        .sim-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; background: #fff; border: 1px solid #eceae6; border-radius: 14px; overflow: hidden; transition: 0.2s; }
+        .sim-card:hover { border-color: #b17b44; transform: translateY(-2px); }
+        .sim-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f5f3f0; display: block; }
+        .sim-body { padding: 10px 12px 12px; }
+        .sim-name { font-size: 12px; color: #777; line-height: 1.3; margin-bottom: 3px; }
+        .sim-color { font-size: 13.5px; font-weight: 700; color: #111; line-height: 1.3; margin-bottom: 6px; }
+        .sim-price { font-size: 15px; font-weight: 800; color: #111; }
+        @media (max-width: 768px) { .similar-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
         .color-circle[data-status="hidden"], .color-showcase-item[data-status="hidden"] { display: none !important; }
         .color-circle[data-status="out_of_stock"] .swatch-img, .color-showcase-item[data-status="out_of_stock"] img { opacity: 0.45; filter: grayscale(0.5); }
         .color-circle[data-status="out_of_stock"] .swatch-img { position: relative; }
@@ -435,6 +452,7 @@
                 <button class="nav-arrow desktop-only" onclick="scrollGallery(-1)">❮</button>
                 
                 <div class="main-image-container" id="mainImageWrap">
+                    <div class="photo-counter" id="photoCounter"></div>
                     <img id="mainImage" src="" alt="Фото товару" onclick="openLightbox()">
                     <div class="image-pagination" id="imagePagination"></div>
                     <div class="zoom-hint desktop-only">🔍 Натисніть, щоб збільшити</div>
@@ -461,6 +479,7 @@
                     <span class="price-new">3100 ₴</span>
                 </div>
                 <span class="in-stock" id="stockBadge">В наявності</span>
+                <button type="button" class="share-btn" id="shareBtn" onclick="shareProduct()">↗ Поділитися</button>
             </div>
             
             <p class="description">Елегантні та комфортні туфлі на кожен день. Виконані повністю з преміальних натуральних матеріалів для максимальної зручності.</p>
@@ -493,6 +512,7 @@
 
             <button class="buy-btn pulse-btn desktop-only" id="desktopBuyBtn" onclick="openOrderModal()">Оформити замовлення</button>
             <div class="out-hint" id="outOfStockHint"></div>
+            <a class="ask-ig-btn" href="https://ig.me/m/para.footwear" target="_blank" rel="noopener">💬 Запитати в Instagram</a>
             <div class="trust-row">
                 <div class="trust-item"><b>Оплата при отриманні</b><span>без передоплат</span></div>
                 <div class="trust-item"><b>Примірка</b><span>у відділенні пошти</span></div>
@@ -574,6 +594,11 @@
             <button class="nav-arrow next-btn desktop-only" onclick="slideReviews(1)" style="position: absolute; right: 0;">❯</button>
         </div>
     </div>
+
+    <section class="similar-section fade-in-section" id="similarSection" style="display:none;">
+        <h2 class="reviews-title">Схожі моделі</h2>
+        <div class="similar-grid" id="similarGrid"></div>
+    </section>
 
     <div class="catalog-cta">
         <div class="catalog-cta-inner">
@@ -903,6 +928,15 @@
         if(!imgs) return;
         
         document.getElementById('mainImage').src = imgs[currentSlideIndex];
+        const cnt = document.getElementById('photoCounter');
+        if (cnt) {
+            if (imgs.length > 1) {
+                cnt.textContent = (currentSlideIndex + 1) + ' / ' + imgs.length;
+                cnt.style.display = 'block';
+            } else {
+                cnt.style.display = 'none';
+            }
+        }
         
         document.querySelectorAll('#imagePagination .dot').forEach((dot, i) => {
             dot.classList.toggle('active', i === currentSlideIndex);
@@ -1092,10 +1126,91 @@
         item.classList.toggle('active');
     }
 
+    const ORDER_DRAFT_KEY = 'para_order_draft_v1';
+    function saveOrderDraft() {
+        try {
+            const del = document.querySelector('input[name="deliveryType"]:checked');
+            const draft = {
+                firstName: document.getElementById('custFirstName')?.value || '',
+                lastName: document.getElementById('custLastName')?.value || '',
+                phone: document.getElementById('custPhone')?.value || '',
+                delivery: del ? del.value : 'np',
+                npCity: document.getElementById('npCity')?.value || '',
+                npWarehouse: document.getElementById('npWarehouse')?.value || '',
+                upCity: document.getElementById('upCity')?.value || '',
+                upPost: document.getElementById('upPost')?.value || '',
+                comment: document.getElementById('custComment')?.value || ''
+            };
+            localStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draft));
+        } catch (e) {}
+    }
+    function restoreOrderDraft() {
+        try {
+            const raw = localStorage.getItem(ORDER_DRAFT_KEY);
+            if (!raw) return;
+            const d = JSON.parse(raw);
+            if (!d || typeof d !== 'object') return;
+            if (d.firstName) document.getElementById('custFirstName').value = d.firstName;
+            if (d.lastName) document.getElementById('custLastName').value = d.lastName;
+            if (d.phone) document.getElementById('custPhone').value = d.phone;
+            if (d.delivery === 'up') {
+                const r = document.querySelector('input[name="deliveryType"][value="up"]');
+                if (r) { r.checked = true; toggleDelivery(); }
+            }
+            if (d.npCity) document.getElementById('npCity').value = d.npCity;
+            if (d.npWarehouse) document.getElementById('npWarehouse').value = d.npWarehouse;
+            if (d.upCity) document.getElementById('upCity').value = d.upCity;
+            if (d.upPost) document.getElementById('upPost').value = d.upPost;
+            if (d.comment) {
+                document.getElementById('custComment').value = d.comment;
+                document.getElementById('commentWrap').style.display = 'block';
+                document.getElementById('commentToggle').style.display = 'none';
+            }
+        } catch (e) {}
+    }
+    function clearOrderDraft() {
+        try { localStorage.removeItem(ORDER_DRAFT_KEY); } catch (e) {}
+    }
+
+    function shareProduct() {
+        const url = window.location.href;
+        const title = 'Туфлі Braxton з натуральної шкіри та замші — ' + activeColorName;
+        if (navigator.share) {
+            navigator.share({ title, url }).catch(() => {});
+            return;
+        }
+        const btn = document.getElementById('shareBtn');
+        const done = () => {
+            if (!btn) return;
+            const old = btn.textContent;
+            btn.textContent = 'Скопійовано ✓';
+            setTimeout(() => { btn.textContent = old; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(() => {});
+        }
+    }
+
     function openOrderModal() { 
         if (isOrderUnavailable()) return;
         const m = document.getElementById('orderModal');
         if (m.style.display === 'flex') return;
+
+        if (typeof fbq === 'function') {
+            fbq('track', 'InitiateCheckout', {
+                value: Number('3100'),
+                currency: 'UAH',
+                content_name: 'Туфлі Braxton з натуральної шкіри та замші ' + activeColorName
+            });
+        }
+        if (window.ttq) {
+            window.ttq.track('InitiateCheckout', {
+                content_type: 'product',
+                value: Number('3100'),
+                currency: 'UAH',
+                contents: [{ content_id: 'para_item', content_type: 'product', content_name: 'Туфлі Braxton з натуральної шкіри та замші ' + activeColorName }]
+            });
+        }
 
         const summaryEl = document.getElementById('orderSummary');
         summaryEl.style.display = '';
@@ -1111,6 +1226,7 @@
         document.getElementById('successMsg').style.display = 'none';
         document.getElementById('blockedMsg').style.display = 'none';
         resetOrderForm();
+        restoreOrderDraft();
         buildOrderSizeSelect();
         document.getElementById('subBtn').disabled = false;
         document.getElementById('subBtn').innerText = 'Підтвердити замовлення';
@@ -1323,6 +1439,7 @@
                 document.getElementById('orderSummary').style.display = 'none';
                 document.getElementById('orderModal').scrollTop = 0;
                 document.getElementById('mainForm').reset();
+                clearOrderDraft();
             } else {
                 showFormError('Не вдалося відправити замовлення. Спробуйте ще раз.');
                 btn.disabled = false;
@@ -1506,7 +1623,9 @@
                 if (er) er.style.display = 'none';
             }
             showFormError('');
+            saveOrderDraft();
         });
+        form.addEventListener('change', saveOrderDraft);
 
         form.addEventListener('focusin', (ev) => {
             const el = ev.target;
@@ -1587,6 +1706,60 @@
         selectColor('Чорна замша N344zb', 'color_0');
     }
     pageReady = true;
+
+    if (typeof fbq === 'function') {
+        fbq('track', 'ViewContent', {
+            value: Number('3100'),
+            currency: 'UAH',
+            content_name: 'Туфлі Braxton з натуральної шкіри та замші ' + activeColorName,
+            content_type: 'product'
+        });
+    }
+    if (window.ttq) {
+        window.ttq.track('ViewContent', {
+            content_type: 'product',
+            value: Number('3100'),
+            currency: 'UAH',
+            contents: [{ content_id: 'para_item', content_type: 'product', content_name: 'Туфлі Braxton з натуральної шкіри та замші ' + activeColorName }]
+        });
+    }
+
+    (async function loadSimilarModels() {
+        if (location.protocol === 'file:') return;
+        try {
+            const parts = location.pathname.split('/').filter(Boolean);
+            const curFolder = decodeURIComponent(parts[parts.length - 1] || '');
+            const [cfgR, catR] = await Promise.all([
+                fetch('../config.json'),
+                fetch('../catalog.json')
+            ]);
+            if (!cfgR.ok || !catR.ok) return;
+            const cfg = await cfgR.json();
+            const cat = (await catR.json()).products || {};
+            let peers = [];
+            for (const arr of Object.values(cfg)) {
+                if (Array.isArray(arr) && arr.includes(curFolder)) {
+                    peers = peers.concat(arr);
+                }
+            }
+            if (!peers.length) peers = Object.keys(cat);
+            const uniquePeers = Array.from(new Set(peers)).filter(f => f !== curFolder && cat[f] && cat[f].status !== 'hidden' && cat[f].status !== 'out_of_stock');
+            const picked = uniquePeers.slice(0, 4);
+            if (!picked.length) return;
+            const grid = document.getElementById('similarGrid');
+            const sec = document.getElementById('similarSection');
+            if (!grid || !sec) return;
+            const escS = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            grid.innerHTML = picked.map(f => {
+                const p = cat[f];
+                const v = (p.variants || []).find(x => x.status !== 'hidden' && x.status !== 'out_of_stock') || (p.variants || [])[0];
+                if (!v) return '';
+                const img = /^https?:\/\//i.test(v.img) ? v.img : `../${encodeURIComponent(f)}/${encodeURIComponent(v.img)}`;
+                return `<a class="sim-card" href="../${encodeURIComponent(f)}/"><img src="${escS(img)}" alt="${escS(p.name)}" loading="lazy" decoding="async"><div class="sim-body"><div class="sim-name">${escS(p.name)}</div><div class="sim-color">${escS(v.name)}</div><div class="sim-price">${escS(p.price)}</div></div></a>`;
+            }).join('');
+            if (grid.innerHTML.trim()) sec.style.display = 'block';
+        } catch (e) {}
+    })();
 </script>
 
 
