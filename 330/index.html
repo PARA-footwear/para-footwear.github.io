@@ -149,7 +149,7 @@
         .color-showcase-section { max-width: 1200px; margin: 60px auto 0; padding: 0 20px; text-align: center; }
         .color-showcase-grid { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
         .color-showcase-item { flex: 0 1 180px; cursor: pointer; transition: 0.3s; }
-        .color-showcase-item img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 8px; border: 2px solid transparent; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .color-showcase-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #f5f3f0; border-radius: 8px; border: 2px solid transparent; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
         .color-showcase-item.active img { border-color: #b17b44; }
         .color-showcase-item span { display: block; margin-top: 10px; font-size: 14px; font-weight: 600; color: #444; }
 
@@ -272,7 +272,6 @@
         .product-info > #sizeSection { order: 5; }
         .product-info > .buy-btn { order: 6; }
         .product-info > .out-hint { order: 6; }
-        .product-info > .ask-ig-btn { order: 6; }
         .product-info > .trust-row { order: 7; }
         .product-info > .description { order: 8; margin-top: 26px; }
         .product-info > .delivery-info { order: 9; }
@@ -298,8 +297,6 @@
         .in-stock.is-out { background: #fdecec; color: #b3261e; }
         .out-hint { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #f5f3f0; color: #555; font-size: 13.5px; text-align: center; line-height: 1.45; }
         .out-hint a { color: #b17b44; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #b17b44; }
-        .ask-ig-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 13px 16px; border-radius: 12px; border: 1px solid #e2e0dc; background: #fff; color: #111; text-decoration: none; font-size: 14.5px; font-weight: 600; transition: 0.2s; }
-        .ask-ig-btn:hover { border-color: #b17b44; color: #b17b44; background: #fdfaf7; }
         .share-btn { margin-left: auto; border: 1px solid #e2e0dc; background: #fff; color: #444; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.2s; white-space: nowrap; }
         .share-btn:hover { border-color: #b17b44; color: #b17b44; }
         .photo-counter { position: absolute; top: 12px; left: 12px; z-index: 6; background: rgba(17,17,17,0.72); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none; display: none; }
@@ -517,7 +514,6 @@
 
             <button class="buy-btn pulse-btn desktop-only" id="desktopBuyBtn" onclick="openOrderModal()">Оформити замовлення</button>
             <div class="out-hint" id="outOfStockHint"></div>
-            <a class="ask-ig-btn" href="https://ig.me/m/para.footwear" target="_blank" rel="noopener">💬 Запитати в Instagram</a>
             <div class="trust-row">
                 <div class="trust-item"><b>Оплата при отриманні</b><span>без передоплат</span></div>
                 <div class="trust-item"><b>Примірка</b><span>у відділенні пошти</span></div>
