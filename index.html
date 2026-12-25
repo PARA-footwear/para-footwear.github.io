@@ -125,6 +125,23 @@
         .state { grid-column: 1 / -1; text-align: center; padding: 50px 20px; color: var(--muted); }
         .state button { margin-top: 14px; padding: 12px 22px; border: none; background: var(--ink); color: #fff; border-radius: 12px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 15px; }
 
+        .reviews-home { max-width: 1400px; margin: 44px auto 0; padding: 0 20px; }
+        .reviews-home-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .reviews-home h2 { font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.3px; }
+        .rev-nav { display: flex; gap: 8px; }
+        .rev-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .rev-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+        .rev-track { display: flex; gap: 16px; overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; padding: 6px 2px 12px; scrollbar-width: none; }
+        .rev-track::-webkit-scrollbar { display: none; }
+        .rev-card { flex: 0 0 260px; scroll-snap-align: start; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+        .rev-card img { width: 100%; height: auto; display: block; }
+        @media (max-width: 768px) {
+            .reviews-home { padding: 0 12px; margin-top: 32px; }
+            .reviews-home h2 { font-size: 21px; }
+            .rev-nav { display: none; }
+            .rev-card { flex: 0 0 74%; }
+        }
+
         .about { background: var(--dark); color: #fff; padding: 64px 20px; margin-top: 56px; }
         .about-in { max-width: 1100px; margin: 0 auto; text-align: center; }
         .about h2 { font-size: 30px; font-weight: 800; color: var(--accent); letter-spacing: -0.3px; margin-bottom: 16px; }
@@ -225,7 +242,7 @@
         <div class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
             <label class="sr-only" for="searchInput">Пошук</label>
-            <input type="search" id="searchInput" placeholder="Пошук моделі" autocomplete="off">
+            <input type="search" id="searchInput" placeholder="Пошук моделі або артикулу (напр. 390)" autocomplete="off">
         </div>
         <label class="sr-only" for="sortSelect">Сортування</label>
         <select class="sort" id="sortSelect">
@@ -247,6 +264,23 @@
     <main class="catalog">
         <div class="grid" id="productGrid"></div>
     </main>
+
+    <section class="reviews-home">
+        <div class="reviews-home-head">
+            <h2>Відгуки наших покупців</h2>
+            <div class="rev-nav">
+                <button type="button" class="rev-btn" onclick="document.getElementById('homeRevTrack').scrollBy({left:-300,behavior:'smooth'})" aria-label="Попередні відгуки">❮</button>
+                <button type="button" class="rev-btn" onclick="document.getElementById('homeRevTrack').scrollBy({left:300,behavior:'smooth'})" aria-label="Наступні відгуки">❯</button>
+            </div>
+        </div>
+        <div class="rev-track" id="homeRevTrack">
+            <div class="rev-card"><img src="310/review_1.jpg" alt="Відгук покупця 1" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></div>
+            <div class="rev-card"><img src="310/review_2.jpg" alt="Відгук покупця 2" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></div>
+            <div class="rev-card"><img src="310/review_3.jpg" alt="Відгук покупця 3" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></div>
+            <div class="rev-card"><img src="310/review_4.jpg" alt="Відгук покупця 4" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></div>
+            <div class="rev-card"><img src="310/review_5.jpg" alt="Відгук покупця 5" loading="lazy" decoding="async" onerror="this.parentElement.style.display='none'"></div>
+        </div>
+    </section>
 
     <section class="about">
         <div class="about-in">
@@ -325,7 +359,7 @@
                     const outOfStock = p.status === 'out_of_stock' || v.status === 'out_of_stock';
                     const pn = num(p.price), on = num(p.old);
                     cards.push({
-                        href: f + '/?v=' + (i + 1), cats: cats[f], name: p.name, color: v.name,
+                        folder: f, href: f + '/?v=' + (i + 1), cats: cats[f], name: p.name, color: v.name,
                         img: imgUrl(f, v.img), img2: v.img2 ? imgUrl(f, v.img2) : '',
                         price: p.price, old: on > pn ? p.old : '', pn,
                         outOfStock,
@@ -352,7 +386,7 @@
 
             const words = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
             let list = all.filter(c => (state.cat === 'all' || c.cats.includes(state.cat)) &&
-                words.every(w => (c.name + ' ' + c.color + ' ' + c.cats.map(label).join(' ')).toLowerCase().includes(w)));
+                words.every(w => (c.folder + ' ' + c.name + ' ' + c.color + ' ' + c.cats.map(label).join(' ')).toLowerCase().includes(w)));
             if (state.sort !== 'default') {
                 const asc = state.sort === 'asc';
                 list = list.slice().sort((a, b) => {
